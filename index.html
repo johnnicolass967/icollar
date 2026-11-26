@@ -60,12 +60,10 @@
     </a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#story">Overview</a>
-      <a href="#design">Design</a>
-      <a href="#display">Display</a>
-      <a href="#light">Light</a>
       <a href="#location">Location</a>
       <a href="#health">Wellbeing</a>
-      <a href="#specs">Specs</a>
+      <a href="#display">Smart ID</a>
+      <a href="#everyday">Everyday</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="#buy">Buy</a>
   </div>
@@ -74,330 +72,84 @@
 
 <main id="main">
 
-  <!-- ============ OPENING FILM ============ -->
-  <section id="intro" class="intro chapter dark" data-title="Opening film">
-    <div class="intro-stage" id="introStage" data-state="preview">
-      <video class="intro-video" id="introVideo" src="assets/icollar-film.mp4" poster="assets/family-dusk.webp" autoplay muted loop playsinline preload="auto" aria-label="iCollar film. A family walks in an autumn park, Milo wanders off, the iCollar app guides them back, and the collar's light glows. It ends with: iCollar. A timeless look. A closer connection."></video>
-      <div class="intro-ui">
-        <button class="intro-play" id="introPlay" type="button"><span class="ip-icon" aria-hidden="true"><svg><use href="#i-play"/></svg></span><span id="introPlayLabel">Play the film with sound</span></button>
-        <a class="intro-skip" href="#hero">Skip to iCollar ↓</a>
-      </div>
-      <div class="intro-ctrl">
-        <button class="ic-btn" id="introPause" type="button">Pause</button>
-        <button class="ic-btn" id="introMute" type="button">Mute</button>
-        <button class="ic-btn" id="introFull" type="button">Full screen</button>
-      </div>
-      <div class="intro-bar" aria-hidden="true"><span id="introProgress"></span></div>
-    </div>
-  </section>
-
   <!-- ============ HERO ============ -->
-  <section id="hero" class="hero chapter" data-title="Introducing iCollar">
+  <section id="hero" class="hero chapter" data-title="iCollar">
     <div class="hero-copy wrap">
-      <p class="eyebrow hero-eyebrow" data-reveal>New</p>
-      <h1 class="hero-title" data-reveal><span class="wordmark">iCollar</span></h1>
-      <p class="hero-tag" data-reveal>A timeless look. A closer connection.</p>
-      <div class="hero-ctas" data-reveal>
+      <p class="eyebrow hero-eyebrow">New</p>
+      <h1 class="hero-title"><span class="wordmark">iCollar</span></h1>
+      <p class="hero-tag">A timeless look. A closer connection.</p>
+      <div class="hero-ctas">
         <a class="btn btn-primary" href="#buy">Buy</a>
         <button class="btn btn-ghost" id="playFilm" type="button">
           <svg class="ico" aria-hidden="true"><use href="#i-play"/></svg> Watch the film
         </button>
       </div>
-      <p class="hero-price" data-reveal>From €199 with 3 months of iCollar+ included.<sup><a href="#fn7">7</a></sup></p>
+      <p class="hero-price">From €199 with 3 months of iCollar+ included.</p>
     </div>
     <div class="hero-stage">
-      <div class="hero-photo" data-reveal>
-        <img src="assets/collar-tan.webp" alt="iCollar in Heritage Tan: a stitched tan collar with a soft ivory lining, brass buckle, a small black touchscreen reading MILO, FRIENDLY, and a glowing light bar beside it." width="1536" height="1024">
+      <div class="hero-photo">
+        <img src="assets/collar-tan.webp" alt="iCollar in Heritage Tan: a stitched tan collar with a soft ivory lining, brass buckle, a small black touchscreen reading MILO, FRIENDLY, and a glowing light bar beside it." width="1536" height="1024" fetchpriority="high">
         <span class="glint" aria-hidden="true"></span>
       </div>
     </div>
   </section>
 
-  <!-- ============ WHY WE MADE IT (scroll-lit words) ============ -->
-  <section id="story" class="story chapter scene" data-title="Why we made it" data-stops="0,0.55,1">
-    <div class="sticky">
-      <div class="wrap story-inner">
-        <p class="eyebrow">Why we made it</p>
-        <p class="story-text" id="storyText">Dogs can't tell us where they've wandered. They can't tell us when something feels different. And they can't tell a stranger who to call. So we built a collar that can.</p>
-      </div>
+  <!-- ============ WHY WE MADE IT (typed on click) ============ -->
+  <section id="story" class="story chapter slide" data-title="Why we made it">
+    <div class="wrap story-inner">
+      <p class="eyebrow">Why we made it</p>
+      <p class="story-text" id="storyText" aria-live="polite">Dogs can't tell us where they've wandered. They can't tell us when something feels different. And they can't tell a stranger who to call. So we built a collar that can.</p>
+      <p class="story-hint" id="storyHint" aria-hidden="true">Click to continue</p>
     </div>
   </section>
 
-  <!-- ============ MEET MILO (scroll-driven zoom) ============ -->
-  <section id="milo" class="milo chapter scene" data-title="Meet Milo" data-stops="0,0.45,1">
-    <div class="sticky milo-frame">
-      <div class="milo-photo" id="miloPhoto">
-        <img src="assets/milo.jpg" alt="Milo, a blue merle border collie, sitting in a meadow wearing a tan iCollar." width="1122" height="1402">
-      </div>
-      <div class="milo-shade" aria-hidden="true"></div>
-      <div class="milo-captions wrap">
-        <p class="milo-cap" data-from="0" data-to="0.3"><span class="big">Meet Milo.</span><span>Three years old. Professional squirrel chaser.</span></p>
-        <p class="milo-cap" data-from="0.33" data-to="0.64"><span class="big">Curious by nature.</span><span>Every walk is a new adventure. Every adventure is a new direction.</span></p>
-        <p class="milo-cap" data-from="0.68" data-to="1.01"><span class="big">Now he's never out of reach.</span><span>Location, wellbeing and his ID. All in one collar.</span></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PURPOSE ============ -->
-  <section id="purpose" class="purpose chapter" data-title="What it's for">
+  <!-- ============ THREE QUESTIONS (hub) ============ -->
+  <section id="purpose" class="purpose chapter slide" data-title="Three questions">
     <div class="wrap">
       <div class="head center" data-reveal>
         <p class="eyebrow">What it's for</p>
         <h2>Three questions.<br><span class="muted">One collar that answers them.</span></h2>
       </div>
       <div class="purpose-grid">
-        <a class="purpose-card" href="#location" data-reveal>
+        <a class="purpose-card" href="#location" data-branch="location" data-reveal>
           <span class="pc-ico pc-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg></span>
           <h3>Where are they?</h3>
-          <p>Live GPS location on your phone, and a zone that follows you on every walk.</p>
+          <p>Live GPS and a zone that follows you.</p>
           <span class="more">Location ›</span>
+          <span class="pc-done" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
         </a>
-        <a class="purpose-card" href="#health" data-reveal>
+        <a class="purpose-card" href="#health" data-branch="health" data-reveal>
           <span class="pc-ico pc-well"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>
           <h3>Are they okay?</h3>
-          <p>Activity, rest and daily patterns, explained in plain English when something changes.</p>
+          <p>Activity, rest and distance, every day.</p>
           <span class="more">Wellbeing ›</span>
+          <span class="pc-done" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
         </a>
-        <a class="purpose-card" href="#display" data-reveal>
+        <a class="purpose-card" href="#display" data-branch="display" data-reveal>
           <span class="pc-ico pc-id"><svg aria-hidden="true"><use href="#i-id"/></svg></span>
           <h3>Who do they belong to?</h3>
-          <p>A Smart ID display and a mood light that tell strangers who they are, how to treat them, and how to reach you.</p>
-          <span class="more">Display ›</span>
+          <p>A smart screen and a light that speak for them.</p>
+          <span class="more">Smart ID ›</span>
+          <span class="pc-done" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
         </a>
       </div>
+      <div class="hub-next" data-reveal>
+        <a class="btn btn-primary" href="#everyday">Next: everyday details →</a>
+      </div>
     </div>
   </section>
 
-  <!-- ============ DESIGN ============ -->
-  <section id="design" class="design chapter" data-title="Design">
+  <!-- ============ WHERE ARE THEY? ============ -->
+  <section id="location" class="location chapter branch" data-title="Where are they?">
     <div class="wrap">
       <div class="head" data-reveal>
-        <p class="eyebrow">Design</p>
-        <h2>Looks like a classic.<br><span class="muted">Thinks way ahead.</span></h2>
-        <p class="lead">A leather-look strap with contrast stitching. A soft padded lining. Brushed brass-tone hardware. The technology stays discreet, so your dog just looks good.</p>
-      </div>
-    </div>
-    <div class="color-stage" data-reveal>
-      <div class="color-photos" id="colorPhotos" data-color="tan">
-        <img class="cp cp-tan is-on" src="assets/collar-tan.webp" alt="iCollar in Heritage Tan." width="1536" height="1024" loading="lazy">
-        <img class="cp cp-espresso" src="assets/collar-espresso.webp" alt="iCollar in Espresso, with the light bar on as a flashlight." width="1536" height="1024" loading="lazy">
-        <img class="cp cp-sage" src="assets/collar-sage.webp" alt="iCollar in Sage." width="1536" height="1024" loading="lazy">
-      </div>
-      <div class="swatch-bar wrap">
-        <p class="swatch-name" id="swatchName" aria-live="polite">Heritage Tan</p>
-        <div class="swatches" role="radiogroup" aria-label="Collar colour">
-          <button class="swatch" role="radio" aria-checked="true" data-color="tan" style="--sw:#b3713f" aria-label="Heritage Tan"></button>
-          <button class="swatch" role="radio" aria-checked="false" data-color="espresso" style="--sw:#4a2c1f" aria-label="Espresso"></button>
-          <button class="swatch" role="radio" aria-checked="false" data-color="sage" style="--sw:#8aa684" aria-label="Sage"></button>
-        </div>
-      </div>
-    </div>
-    <div class="wrap">
-      <div class="details" id="details" data-color="tan">
-        <figure class="detail" data-reveal>
-          <div class="crop crop-lining" role="img" aria-label="Close-up of the padded ivory lining"></div>
-          <figcaption><strong>Padded lining.</strong> Soft against the neck, with rounded edges everywhere it touches.</figcaption>
-        </figure>
-        <figure class="detail" data-reveal>
-          <div class="crop crop-buckle" role="img" aria-label="Close-up of the brushed brass-tone buckle"></div>
-          <figcaption><strong>Manual buckle.</strong> You set the fit. It never tightens on its own.</figcaption>
-        </figure>
-        <figure class="detail" data-reveal>
-          <div class="crop crop-mark" role="img" aria-label="Close-up of the embossed iCollar mark on the keeper loop"></div>
-          <figcaption><strong>Replaceable strap.</strong> The smart module clicks out, so one module fits every strap.</figcaption>
-        </figure>
-        <figure class="detail" data-reveal>
-          <div class="crop crop-screen" role="img" aria-label="Close-up of the touchscreen reading MILO, FRIENDLY, with the light bar beside it"></div>
-          <figcaption><strong>Screen and light bar.</strong> Rounded glass framed in brass, with a slim light beside it.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ DISPLAY (dark, interactive) ============ -->
-  <section id="display" class="display chapter dark" data-title="Smart ID display">
-    <div class="wrap">
-      <div class="head center" data-reveal>
-        <p class="eyebrow eyebrow-glow">Smart ID display</p>
-        <h2>A screen that speaks<br>for your dog.</h2>
-        <p class="lead">Show their name. Choose a message for people nearby. And if they're ever lost, anyone who finds them can tap their phone on the collar to reach you, even if the battery is empty.<sup><a href="#fn2">2</a></sup></p>
+        <p class="eyebrow">Where are they?</p>
+        <h2>Know where they wander.</h2>
+        <p class="lead">Live GPS on your phone, and a <strong>Follow-Me Zone</strong> that moves with you on every walk.</p>
       </div>
 
-      <div class="display-grid">
-        <div class="screen-stage" id="screenStage" data-reveal>
-          <div class="strap" aria-hidden="true"><span class="stitch"></span><span class="stitch b"></span><span class="nfc-mark"><svg><use href="#i-nfc"/></svg>Tap phone</span></div>
-          <div class="module light-on" id="module" data-glow="green">
-          <div class="device" id="device">
-            <div class="screen" id="screen" data-view="home" data-msg="friendly" aria-live="polite">
-              <div class="scr-status" aria-hidden="true">
-                <span class="sig"><i></i><i></i><i></i><i></i></span>
-                <span class="batt">82% <b class="batt-ico"><i></i></b></span>
-              </div>
-              <div class="scr-view v-home">
-                <p class="scr-name" id="scrName">MILO</p>
-                <p class="scr-pill" id="scrPill">Friendly</p>
-                <p class="scr-lost-sub">Tap your phone here to reach my owner</p>
-                <div class="scr-actions">
-                  <button class="scr-btn" id="scrNfc" type="button" aria-label="Show what a finder's phone sees"><svg aria-hidden="true"><use href="#i-nfc"/></svg></button>
-                  <button class="scr-btn" id="scrInfo" type="button" aria-label="Show Dog ID"><svg aria-hidden="true"><use href="#i-info"/></svg></button>
-                </div>
-              </div>
-              <div class="scr-view v-nfc">
-                <span class="nfc-waves" aria-hidden="true"><i></i><i></i><svg><use href="#i-nfc"/></svg></span>
-                <p class="call-title">Hold your phone here</p>
-              </div>
-              <div class="scr-view v-id">
-                <p class="id-name" id="idName">Milo</p>
-                <dl class="id-list">
-                  <div><dt>Breed</dt><dd>Border Collie</dd></div>
-                  <div><dt>Microchip</dt><dd>Yes</dd></div>
-                  <div><dt>Note</dt><dd>No treats, please</dd></div>
-                </dl>
-                <button class="scr-end" id="scrBack" type="button">Back</button>
-              </div>
-              <div class="scr-view v-off"></div>
-            </div>
-          </div>
-          <span class="lightbar" aria-hidden="true"><span class="light-glow"></span></span>
-          </div>
-          <div class="finder" id="finder" aria-live="polite">
-            <p class="finder-app"><svg aria-hidden="true"><use href="#i-nfc"/></svg> Tapped an iCollar</p>
-            <img class="finder-photo" src="assets/milo.jpg" alt="" width="1122" height="1402">
-            <p class="finder-title" id="finderTitle">You found Milo!</p>
-            <p class="finder-text" id="finderText">His owner can now see where you are. Thank you for helping.</p>
-            <button class="finder-btn" id="finderCall" type="button">Call Milo's owner</button>
-            <button class="finder-btn ghost" id="finderClose" type="button">Done</button>
-          </div>
-        </div>
-
-        <div class="screen-controls" data-reveal>
-          <div class="ctl">
-            <label class="ctl-label" for="nameInput">Name on screen</label>
-            <input class="text-input" id="nameInput" type="text" maxlength="10" value="Milo" autocomplete="off" spellcheck="false">
-          </div>
-          <div class="ctl">
-            <p class="ctl-label" id="msgLabel">Message and light colour</p>
-            <div class="chips" role="radiogroup" aria-labelledby="msgLabel">
-              <button class="chip" type="button" role="radio" aria-checked="true" data-msg="friendly" style="--c:#5fc35a">Friendly</button>
-              <button class="chip" type="button" role="radio" aria-checked="false" data-msg="training" style="--c:#f4c430">In training</button>
-              <button class="chip" type="button" role="radio" aria-checked="false" data-msg="space" style="--c:#f4c430">Needs space</button>
-              <button class="chip" type="button" role="radio" aria-checked="false" data-msg="noapproach" style="--c:#ff3b30">Do not approach</button>
-            </div>
-          </div>
-          <div class="ctl toggles">
-            <button class="toggle" id="lostToggle" type="button" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Lost Mode</button>
-            <button class="toggle" id="lightToggle" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"></span>Light bar</button>
-            <button class="toggle" id="battToggle" type="button" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Empty battery</button>
-          </div>
-          <button class="btn btn-outline-dark" id="tapBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-nfc"/></svg> Tap a finder's phone on the collar</button>
-          <p class="hint">Turn on <strong>Empty battery</strong>, then tap again. The NFC chip needs no power, so finders can still reach you.</p>
-        </div>
-      </div>
-
-      <div class="mini-feats">
-        <div class="mini" data-reveal><h3>Always on. Up to 7 days.</h3><p>A low-power display stays readable all day and brightens the moment someone touches it.<sup><a href="#fn1">1</a></sup></p></div>
-        <div class="mini" data-reveal><h3>Tap to contact.</h3><p>Any finder can hold their phone to the collar to call you. No app needed, and no battery needed either.<sup><a href="#fn2">2</a></sup></p></div>
-        <div class="mini" data-reveal><h3>Paw lock.</h3><p>A smart lock ignores accidental nose and paw touches during play.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ LIGHT BAR + FLASHLIGHT ============ -->
-  <section id="light" class="lightsec chapter dark" data-title="Light bar and flashlight">
-    <figure class="dusk-banner">
-      <img src="assets/family-dusk.webp" alt="A family kneels to greet Milo on an autumn path at dusk. He wears his tan iCollar." width="1672" height="941" loading="lazy">
-      <figcaption class="dusk-copy wrap">
-        <p class="eyebrow">Light bar</p>
-        <h2>When the sun goes down,<br>iCollar lights up.</h2>
-      </figcaption>
-    </figure>
-
-    <div class="wrap">
-      <p class="lead light-lead" data-reveal>A slim light bar sits right beside the screen. Its colour tells people how to treat your dog from far away, and it turns into a flashlight for night walks.</p>
-
-      <div class="showcase">
-        <div class="show-photo" id="showPhoto" data-light="green" data-reveal>
-          <img class="sp sp-off is-on" src="assets/collar-tan-off.webp" alt="iCollar in Heritage Tan. The light bar beside the screen shows the selected colour." width="1536" height="1024" loading="lazy">
-          <img class="sp sp-white" src="assets/collar-tan.webp" alt="" width="1536" height="1024" loading="lazy">
-          <img class="sp sp-yellow" src="assets/collar-tan-yellow.webp" alt="" width="1536" height="1024" loading="lazy">
-          <span class="sp-bar" aria-hidden="true"></span>
-          <span class="sp-pill" aria-hidden="true">Stay back</span>
-        </div>
-
-        <div class="light-side">
-          <p class="ctl-label" id="lightLabel">Light bar</p>
-          <div class="light-modes" role="radiogroup" aria-labelledby="lightLabel">
-            <button class="lm" type="button" role="radio" aria-checked="false" data-light="off" style="--c:#4a4540"><span class="lm-dot"></span><span class="lm-text"><b>Off</b>Saves battery during the day.</span></button>
-            <button class="lm" type="button" role="radio" aria-checked="true" data-light="green" style="--c:#5fc35a"><span class="lm-dot"></span><span class="lm-text"><b>Green</b>Friendly. Say hello.</span></button>
-            <button class="lm" type="button" role="radio" aria-checked="false" data-light="yellow" style="--c:#ffc21a"><span class="lm-dot"></span><span class="lm-text"><b>Yellow</b>Needs space, or in training.</span></button>
-            <button class="lm" type="button" role="radio" aria-checked="false" data-light="red" style="--c:#ff3b30"><span class="lm-dot"></span><span class="lm-text"><b>Red</b>Stay back. Tense, may feel aggressive.</span></button>
-            <button class="lm" type="button" role="radio" aria-checked="false" data-light="white" style="--c:#ffffff"><span class="lm-dot"></span><span class="lm-text"><b>Flashlight</b>Lights up the path at night.</span></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="far-grid">
-        <div class="night-card" id="nightCard" data-light="green" data-reveal>
-          <div class="night-scale" id="nightScale">
-            <img class="night-photo" src="assets/milo.jpg" alt="Milo at dusk. The light bar beside his collar screen glows in the selected colour." width="1122" height="1402">
-            <img class="lit-photo" src="assets/milo.jpg" alt="" width="1122" height="1402">
-            <div class="cso" aria-hidden="true"><span class="cso-name" id="csoName">MILO</span><span class="cso-pill" id="csoPill">Friendly</span></div>
-            <span class="bar-glow" aria-hidden="true"></span>
-          </div>
-          <p class="dist-badge">Seen from <b id="distOut">2 m</b></p>
-        </div>
-        <div class="far-copy" data-reveal>
-          <h3 class="mood-title">Readable from 2 metres.<br>Visible from 30.</h3>
-          <p>Nobody should have to walk up to a dog to read “Do not approach”. Slide back and watch: the words disappear, but the colour doesn't.</p>
-          <div class="ctl">
-            <label class="ctl-label" for="distance">How far away are you? <output id="distOut2" for="distance">2 m</output></label>
-            <input class="range range-dark" id="distance" type="range" min="2" max="30" step="1" value="2">
-          </div>
-        </div>
-      </div>
-
-      <div class="mood-panel">
-        <div class="mood-copy" data-reveal>
-          <p class="eyebrow">Automatic mood light</p>
-          <h3 class="mood-title">It can tell when they're tense.</h3>
-          <p>iCollar can't measure adrenaline directly. But adrenaline makes the heart race, and heart rate is something it <em>can</em> measure. When Milo's heart rate jumps while he's standing still, not running, something has made him tense. iCollar turns his light bar red so people keep their distance, and lets you know.<sup><a href="#fn8">8</a></sup></p>
-          <div class="btn-row">
-            <button class="btn btn-sm btn-light" id="moodPlay" type="button">Play fetch</button>
-            <button class="btn btn-sm btn-alert" id="moodTense" type="button">Another dog appears</button>
-            <button class="btn btn-sm btn-light" id="moodCalm" type="button">Calm down</button>
-          </div>
-        </div>
-        <div class="hr-card" id="hrCard" data-state="calm" data-reveal>
-          <div class="hr-top">
-            <p class="hr-label"><svg aria-hidden="true"><use href="#i-heart"/></svg> Heart rate</p>
-            <p class="hr-bpm"><strong id="bpm">86</strong> bpm</p>
-          </div>
-          <svg class="hr-graph" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
-            <line x1="0" y1="32" x2="300" y2="32" class="hr-thresh"/>
-            <polyline id="hrLine" points=""/>
-          </svg>
-          <div class="hr-stats">
-            <div><span>Movement</span><b id="hrMove">Resting</b></div>
-            <div><span>Mood</span><b id="hrMood">Calm</b></div>
-            <div><span>Light bar</span><b id="hrLight"><i class="hr-dot"></i><em>Green</em></b></div>
-          </div>
-          <p class="hr-alert" id="hrAlert" role="status">Milo seems tense. The light bar turned red to keep people back.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ LOCATION ============ -->
-  <section id="location" class="location chapter" data-title="GPS and Follow-Me Zone">
-    <div class="wrap">
-      <div class="head" data-reveal>
-        <p class="eyebrow">Location</p>
-        <h2>Know where they wander.<br><span class="muted">Wherever you go.</span></h2>
-        <p class="lead">GPS and a built-in cellular connection send Milo's location straight to your phone. The <strong>Follow-Me Zone</strong> is a safe circle that moves with you on every walk, and you get an alert the second they leave it.<sup><a href="#fn2">2</a></sup><sup><a href="#fn3">3</a></sup></p>
-      </div>
-
-      <div class="loc-grid">
-        <div class="phone" data-reveal>
+      <div class="loc-grid" data-slide>
+        <div class="phone">
           <div class="phone-screen" id="phoneScreen">
             <div class="ph-status" aria-hidden="true"><span>9:41</span><span class="ph-cam"></span><span class="ph-ico"><i></i><i></i><i></i><b></b></span></div>
             <div class="ph-notif" id="notif" role="status" aria-live="polite">
@@ -469,7 +221,7 @@
         </div>
 
         <div class="loc-side">
-          <div class="sim-controls" data-reveal>
+          <div class="sim-controls">
             <p class="ctl-label">Try it</p>
             <div class="btn-row">
               <button class="btn btn-primary" id="walkBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg> Play walk</button>
@@ -477,36 +229,29 @@
             </div>
             <label class="ctl-label" for="radius">Zone size <output id="radiusOut" for="radius">30 m</output></label>
             <input class="range" id="radius" type="range" min="15" max="60" step="1" value="30">
-            <p class="hint">Drag the blue <strong>You</strong> dot. The zone follows you, just like on a real walk.</p>
+            <p class="hint">Drag the blue <strong>You</strong> dot. The zone follows.</p>
           </div>
           <ol class="steps">
-            <li data-reveal><h3>A zone that walks with you.</h3><p>Your phone is the centre. Pick a circle size, and it moves wherever you go.</p></li>
-            <li data-reveal><h3>An alert in seconds.</h3><p>If Milo crosses the line, your phone buzzes with where he is and which way he's heading.</p></li>
-            <li data-reveal><h3>A gentle return cue.</h3><p>Send a soft vibration that your dog learns to connect with coming back to you. Taught with rewards. No shocks. Ever.<sup><a href="#fn3">3</a></sup></p></li>
-            <li data-reveal><h3>No signal? Still findable.</h3><p>Out of mobile coverage, nearby iCollar owners' phones anonymously pass on your dog's location. Free, with no plan needed.<sup><a href="#fn9">9</a></sup></p></li>
+            <li><h3>A zone that walks with you.</h3></li>
+            <li><h3>An alert in seconds.</h3></li>
+            <li><h3>A gentle vibration cue. No shocks.</h3></li>
           </ol>
+          <a class="back-hub" href="#purpose">← Back to the three questions</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ WELLBEING + AI ============ -->
-  <section id="health" class="health chapter" data-title="Wellbeing and iCollar Intelligence">
+  <!-- ============ ARE THEY OKAY? ============ -->
+  <section id="health" class="health chapter branch" data-title="Are they okay?">
     <div class="wrap">
       <div class="head center" data-reveal>
-        <p class="eyebrow">Wellbeing</p>
-        <h2>Notice the little changes.<br><span class="muted">Before they become big ones.</span></h2>
-        <p class="lead">iCollar learns what a normal day looks like for your dog: how active they are, how well they rest, how often they scratch. When something changes, it tells you in plain English.<sup><a href="#fn4">4</a></sup></p>
+        <p class="eyebrow">Are they okay?</p>
+        <h2>Their week at a glance.</h2>
+        <p class="lead">Tap a day to see how active Milo was.</p>
       </div>
 
-      <div class="health-app" data-reveal>
-        <div class="seg" role="tablist" aria-label="Example week">
-          <button class="seg-btn" role="tab" aria-selected="true" data-scn="typical" type="button">Typical week</button>
-          <button class="seg-btn" role="tab" aria-selected="false" data-scn="quiet" type="button">Quiet days</button>
-          <button class="seg-btn" role="tab" aria-selected="false" data-scn="restless" type="button">Restless nights</button>
-          <span class="seg-thumb" aria-hidden="true"></span>
-        </div>
-
+      <div class="health-app" data-slide>
         <div class="h-grid">
           <div class="h-card rings-card">
             <svg class="rings" viewBox="0 0 200 200" aria-hidden="true">
@@ -514,81 +259,174 @@
               <circle class="ring-bg r2" cx="100" cy="100" r="62"/><circle class="ring r2" id="ring2" cx="100" cy="100" r="62"/>
               <circle class="ring-bg r3" cx="100" cy="100" r="40"/><circle class="ring r3" id="ring3" cx="100" cy="100" r="40"/>
             </svg>
-            <ul class="ring-legend">
-              <li class="l1"><span>Active</span><strong><b id="vAct">88</b>/90 min</strong></li>
-              <li class="l2"><span>Rest</span><strong><b id="vRest">13.1</b>/13 h</strong></li>
-              <li class="l3"><span>Distance</span><strong><b id="vDist">4.2</b>/4 km</strong></li>
+            <ul class="ring-legend" aria-live="polite">
+              <li class="l1"><span>Active</span><strong id="vAct">1 h 14 min</strong></li>
+              <li class="l2"><span>Rest</span><strong id="vRest">14 h</strong></li>
+              <li class="l3"><span>Distance</span><strong id="vDist">3.1 km</strong></li>
             </ul>
           </div>
 
           <div class="h-card chart-card">
-            <div class="card-head"><p>Active minutes</p><span>Last 7 days</span></div>
-            <div class="bars" id="bars" role="img" aria-label="Bar chart of active minutes for the last seven days">
-              <span class="base" aria-hidden="true"><em>usual 90</em></span>
+            <div class="card-head">
+              <p id="dayTitle">Sunday</p>
+              <div class="day-arrows">
+                <button class="day-btn" id="dayPrev" type="button" aria-label="Previous day">‹</button>
+                <button class="day-btn" id="dayNext" type="button" aria-label="Next day">›</button>
+              </div>
             </div>
-            <div class="days" aria-hidden="true"><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span></div>
-          </div>
-
-          <div class="h-card stat-card">
-            <div class="stat"><p>Rest interruptions</p><strong id="vInt">3</strong><span id="vIntNote">Usual: 3 a night</span></div>
-            <div class="stat"><p>Possible scratching</p><strong id="vScr">5</strong><span id="vScrNote">Usual: 5 a day</span></div>
-            <div class="stat"><p>Owner note</p><strong class="note" id="vNote">Ate normally</strong><span>Logged by you</span></div>
-          </div>
-
-          <div class="h-card insight-card">
-            <p class="ai-label"><svg aria-hidden="true"><use href="#i-spark"/></svg> iCollar Intelligence<sup><a href="#fn5">5</a></sup></p>
-            <p class="insight" id="insight" aria-live="polite"></p>
-            <div class="insight-foot">
-              <button class="btn btn-sm btn-light" id="vetBtn" type="button">Share report with vet</button>
-              <span class="insight-small">Based on 14 days of Milo's data.</span>
+            <div class="bars" id="bars" role="group" aria-label="Active minutes each day. Choose a day.">
+              <span class="base" aria-hidden="true"><em>goal 90 min</em></span>
             </div>
+            <div class="days" id="days" aria-hidden="true"></div>
+            <p class="day-note"><svg aria-hidden="true"><use href="#i-spark"/></svg><span id="dayNote">A quiet rest day after Saturday's hike.</span></p>
           </div>
-        </div>
-
-        <div class="ask">
-          <p class="ctl-label">Ask about Milo</p>
-          <div class="ask-chips">
-            <button class="chip chip-light" type="button" data-q="week">How was Milo's week?</button>
-            <button class="chip chip-light" type="button" data-q="exercise">Is he getting enough exercise?</button>
-            <button class="chip chip-light" type="button" data-q="vet">Summarise this for my vet</button>
-          </div>
-          <div class="chat" id="chat" aria-live="polite"></div>
         </div>
       </div>
+      <div class="back-row"><a class="back-hub" href="#purpose">← Back to the three questions</a></div>
     </div>
   </section>
 
-  <!-- ============ EVERYDAY (bento) ============ -->
+  <!-- ============ WHO DO THEY BELONG TO? ============ -->
+  <section id="display" class="display chapter dark branch" data-title="Who do they belong to?">
+    <div class="wrap">
+      <div class="head center" data-reveal>
+        <p class="eyebrow eyebrow-glow">Who do they belong to?</p>
+        <h2>A screen that speaks<br>for your dog.</h2>
+        <p class="lead">Their name, a message for strangers, and a light anyone can see.</p>
+      </div>
+
+      <div class="display-grid" data-slide>
+        <div class="screen-stage" id="screenStage">
+          <div class="strap" aria-hidden="true"><span class="stitch"></span><span class="stitch b"></span><span class="nfc-mark"><svg><use href="#i-nfc"/></svg>Tap phone</span></div>
+          <div class="module light-on" id="module" data-glow="green">
+            <div class="device" id="device">
+              <div class="screen" id="screen" data-view="home" data-msg="friendly" aria-live="polite">
+                <div class="scr-status" aria-hidden="true">
+                  <span class="sig"><i></i><i></i><i></i><i></i></span>
+                  <span class="batt">82% <b class="batt-ico"><i></i></b></span>
+                </div>
+                <div class="scr-view v-home">
+                  <p class="scr-name" id="scrName">MILO</p>
+                  <p class="scr-pill" id="scrPill">Friendly</p>
+                  <p class="scr-lost-sub">Tap your phone here to reach my owner</p>
+                  <div class="scr-actions">
+                    <button class="scr-btn" id="scrNfc" type="button" aria-label="Show what a finder's phone sees"><svg aria-hidden="true"><use href="#i-nfc"/></svg></button>
+                    <button class="scr-btn" id="scrInfo" type="button" aria-label="Show Dog ID"><svg aria-hidden="true"><use href="#i-info"/></svg></button>
+                  </div>
+                </div>
+                <div class="scr-view v-nfc">
+                  <span class="nfc-waves" aria-hidden="true"><i></i><i></i><svg><use href="#i-nfc"/></svg></span>
+                  <p class="call-title">Hold your phone here</p>
+                </div>
+                <div class="scr-view v-id">
+                  <p class="id-name" id="idName">Milo</p>
+                  <dl class="id-list">
+                    <div><dt>Breed</dt><dd>Border Collie</dd></div>
+                    <div><dt>Microchip</dt><dd>Yes</dd></div>
+                    <div><dt>Note</dt><dd>No treats, please</dd></div>
+                  </dl>
+                  <button class="scr-end" id="scrBack" type="button">Back</button>
+                </div>
+                <div class="scr-view v-off"></div>
+              </div>
+            </div>
+            <span class="lightbar" aria-hidden="true"><span class="light-glow"></span><span class="flare"></span></span>
+          </div>
+          <div class="finder" id="finder" aria-live="polite">
+            <p class="finder-app"><svg aria-hidden="true"><use href="#i-nfc"/></svg> Tapped an iCollar</p>
+            <img class="finder-photo" src="assets/milo.jpg" alt="" width="1122" height="1402">
+            <p class="finder-title" id="finderTitle">You found Milo!</p>
+            <p class="finder-text" id="finderText">His owner can now see where you are.</p>
+            <button class="finder-btn" id="finderCall" type="button">Call Milo's owner</button>
+            <button class="finder-btn ghost" id="finderClose" type="button">Done</button>
+          </div>
+        </div>
+
+        <div class="screen-controls">
+          <div class="ctl">
+            <label class="ctl-label" for="nameInput">Name</label>
+            <input class="text-input" id="nameInput" type="text" maxlength="10" value="Milo" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="ctl">
+            <p class="ctl-label" id="msgLabel">Message and light</p>
+            <div class="chips" role="radiogroup" aria-labelledby="msgLabel">
+              <button class="chip" type="button" role="radio" aria-checked="true" data-msg="friendly" style="--c:#5fc35a">Friendly</button>
+              <button class="chip" type="button" role="radio" aria-checked="false" data-msg="training" style="--c:#3d8bff">In training</button>
+              <button class="chip" type="button" role="radio" aria-checked="false" data-msg="space" style="--c:#ffc21a">Needs space</button>
+              <button class="chip" type="button" role="radio" aria-checked="false" data-msg="noapproach" style="--c:#ff3b30">Do not approach</button>
+            </div>
+          </div>
+          <div class="ctl toggles">
+            <button class="toggle toggle-flash" id="flashToggle" type="button" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Flashlight</button>
+            <button class="toggle" id="lostToggle" type="button" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Lost Mode</button>
+            <button class="toggle" id="lightToggle" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"></span>Light bar</button>
+            <button class="toggle" id="battToggle" type="button" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Empty battery</button>
+          </div>
+          <button class="btn btn-outline-dark" id="tapBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-nfc"/></svg> Tap a finder's phone</button>
+          <p class="hint">Works even with an empty battery.</p>
+        </div>
+      </div>
+
+      <div class="mood-panel" data-slide>
+        <div class="mood-copy">
+          <p class="eyebrow">Automatic mood light</p>
+          <h3 class="mood-title">It can tell when they're tense.</h3>
+          <p>iCollar can't measure adrenaline, but it can measure what adrenaline does: a racing heart. If Milo's heart races while he's standing still, the light bar turns red so people keep their distance.</p>
+          <div class="btn-row">
+            <button class="btn btn-sm btn-light" id="moodPlay" type="button">Play fetch</button>
+            <button class="btn btn-sm btn-alert" id="moodTense" type="button">Another dog appears</button>
+            <button class="btn btn-sm btn-light" id="moodCalm" type="button">Calm down</button>
+          </div>
+        </div>
+        <div class="hr-card" id="hrCard" data-state="calm">
+          <div class="hr-top">
+            <p class="hr-label"><svg aria-hidden="true"><use href="#i-heart"/></svg> Heart rate</p>
+            <p class="hr-bpm"><strong id="bpm">86</strong> bpm</p>
+          </div>
+          <svg class="hr-graph" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="32" x2="300" y2="32" class="hr-thresh"/>
+            <polyline id="hrLine" points=""/>
+          </svg>
+          <div class="hr-stats">
+            <div><span>Movement</span><b id="hrMove">Resting</b></div>
+            <div><span>Mood</span><b id="hrMood">Calm</b></div>
+            <div><span>Light bar</span><b id="hrLight"><i class="hr-dot"></i><em>Green</em></b></div>
+          </div>
+          <p class="hr-alert" id="hrAlert" role="status">Milo seems tense. The light bar turned red.</p>
+        </div>
+      </div>
+      <div class="back-row"><a class="back-hub back-hub-dark" href="#purpose">← Back to the three questions</a></div>
+    </div>
+  </section>
+
+  <!-- ============ EVERYDAY ============ -->
   <section id="everyday" class="everyday chapter" data-title="Everyday details">
     <div class="wrap">
       <div class="head" data-reveal>
         <p class="eyebrow">Everyday</p>
         <h2>Small details.<br><span class="muted">Everyday reassurance.</span></h2>
       </div>
-      <div class="bento">
+      <div class="bento" data-slide>
         <article class="tile t-battery" data-reveal>
           <p class="t-kicker">Battery</p>
           <p class="t-big">Up to <span class="num">7</span> days</p>
           <div class="batt-big" aria-hidden="true"><i></i></div>
-          <p>An always-on, low-power display makes a full week possible. Low-battery alerts arrive long before it matters.<sup><a href="#fn1">1</a></sup></p>
+          <p>With an always-on, low-power screen.</p>
         </article>
         <article class="tile t-nfc dark" data-reveal>
           <p class="t-kicker">Tap to contact</p>
           <h3>Works with a flat battery.</h3>
           <div class="nfc-demo" aria-hidden="true"><span class="nd-tag"></span><span class="nd-waves"><i></i><i></i><i></i></span><span class="nd-phone"></span></div>
-          <p>The NFC chip needs no power. Any phone can reach you.</p>
         </article>
         <article class="tile t-cue" data-reveal>
           <p class="t-kicker">Gentle by design</p>
           <h3>No shocks.<br>Ever.</h3>
           <div class="vibe" aria-hidden="true"><i></i><i></i><i></i></div>
-          <p>Just a soft, optional vibration, taught with treats and praise.</p>
         </article>
         <article class="tile t-share" data-reveal>
           <p class="t-kicker">Family sharing</p>
           <h3>Share the care.</h3>
           <div class="avatars" aria-hidden="true"><span style="--a:#e8b48a">E</span><span style="--a:#9fbf94">J</span><span style="--a:#9db4dc">L</span><span style="--a:#d9a3b6">S</span><span class="plus">+1</span></div>
-          <p>Invite up to five people. Give the dog sitter access that ends automatically.</p>
         </article>
         <article class="tile t-remind" data-reveal>
           <p class="t-kicker">Reminders</p>
@@ -603,91 +441,50 @@
           <p class="t-kicker">Magnetic dock</p>
           <h3>Snap. Charge. Go.</h3>
           <div class="dock" aria-hidden="true"><span class="dock-base"></span><span class="dock-module"></span></div>
-          <p>The smart module clicks out of the strap and onto its dock.</p>
         </article>
-        <article class="tile t-tough" data-reveal>
-          <p class="t-kicker">Tough</p>
+        <article class="tile t-tough" data-reveal data-slide>
+          <p class="t-kicker">Waterproof</p>
           <h3>Built for mud and rivers.</h3>
           <div class="drops" aria-hidden="true"><i></i><i></i><i></i></div>
-          <p>Waterproof for swimming, toughened glass, and a strap you can replace.<sup><a href="#fn6">6</a></sup></p>
+          <p>Swim-proof, with toughened glass.</p>
         </article>
         <article class="tile t-heat" data-reveal>
           <p class="t-kicker">Heat alert</p>
           <h3>Too hot? You'll know.</h3>
           <p class="heat-num"><svg aria-hidden="true"><use href="#i-temp"/></svg>34°</p>
-          <p>A temperature sensor warns you if your dog is somewhere dangerously hot, like a parked car.</p>
         </article>
         <article class="tile t-network dark" data-reveal>
           <p class="t-kicker">Finder network</p>
           <h3>Lost without signal?<br>Still found.</h3>
           <div class="mesh" aria-hidden="true"><span class="m-dog"></span><span class="m-ph p1"></span><span class="m-ph p2"></span><span class="m-ph p3"></span></div>
-          <p>Passing iCollar owners' phones anonymously pass on your dog's location over Bluetooth. Free for everyone.<sup><a href="#fn9">9</a></sup></p>
+          <p>Nearby iCollar phones help find your dog.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ============ PRIVACY ============ -->
-  <section id="privacy" class="privacy chapter dark" data-title="Privacy">
-    <div class="wrap">
-      <div class="privacy-inner">
-        <div class="lock-badge" data-reveal><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
-        <h2 data-reveal>Their location.<br><span class="muted-dark">Your business.</span></h2>
-        <div class="privacy-points">
-          <div data-reveal><h3>You choose who sees.</h3><p>Location is shared only with the people you invite.</p></div>
-          <div data-reveal><h3>Finders see only the basics.</h3><p>A stranger gets a name and a call button. Never your address or location history.</p></div>
-          <div data-reveal><h3>Sitter access expires.</h3><p>Temporary sharing switches itself off when the time is up.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SPECS ============ -->
-  <section id="specs" class="specs chapter" data-title="Tech specs">
-    <div class="wrap">
-      <div class="head" data-reveal>
-        <p class="eyebrow">Tech specs</p>
-        <h2>iCollar</h2>
-      </div>
-      <dl class="spec-grid">
-        <div class="spec" data-reveal><dt>Colours</dt><dd><span class="dotc" style="--sw:#b3713f"></span>Heritage Tan<br><span class="dotc" style="--sw:#4a2c1f"></span>Espresso<br><span class="dotc" style="--sw:#8aa684"></span>Sage</dd></div>
-        <div class="spec" data-reveal><dt>Sizes<sup><a href="#fn6">6</a></sup></dt><dd>S: 28–36 cm neck, dogs from 7 kg<br>M: 36–46 cm neck<br>L: 46–58 cm neck</dd></div>
-        <div class="spec" data-reveal><dt>Display</dt><dd>Always-on, low-power colour display<br>Full brightness on touch<br>Paw lock</dd></div>
-        <div class="spec" data-reveal><dt>Light</dt><dd>Light bar: green, yellow, red<br>Automatic mood light<sup><a href="#fn8">8</a></sup><br>White flashlight</dd></div>
-        <div class="spec" data-reveal><dt>Location</dt><dd>GPS satellite positioning<br>Cellular (LTE-M) connection<sup><a href="#fn2">2</a></sup><br>Bluetooth finder network<sup><a href="#fn9">9</a></sup></dd></div>
-        <div class="spec" data-reveal><dt>Contact</dt><dd>NFC tap-to-contact<br>Works with an empty battery<br>No app needed for finders</dd></div>
-        <div class="spec" data-reveal><dt>Sensors</dt><dd>Heart-rate sensor<br>Motion sensor<sup><a href="#fn4">4</a></sup><br>Temperature sensor</dd></div>
-        <div class="spec" data-reveal><dt>Battery<sup><a href="#fn1">1</a></sup></dt><dd>Up to 7 days<br>Magnetic charging dock<br>Low-battery alerts</dd></div>
-        <div class="spec" data-reveal><dt>Durability<sup><a href="#fn6">6</a></sup></dt><dd>Waterproof for swimming<br>Toughened glass<br>Replaceable strap</dd></div>
-        <div class="spec" data-reveal><dt>Materials<sup><a href="#fn6">6</a></sup></dt><dd>Leather-look strap<br>Padded lining<br>Brushed brass-tone hardware</dd></div>
-        <div class="spec" data-reveal><dt>Extras</dt><dd>Optional vibration cue<br>Heat alerts</dd></div>
-        <div class="spec" data-reveal><dt>In the box</dt><dd>iCollar strap<br>Removable smart module<br>Charging dock</dd></div>
-      </dl>
-    </div>
-  </section>
-
   <!-- ============ BUY ============ -->
-  <section id="buy" class="buy chapter" data-title="Price">
+  <section id="buy" class="buy chapter" data-title="Buy">
     <div class="wrap">
       <div class="head center" data-reveal>
         <p class="eyebrow">Buy</p>
         <h2>Which iCollar is yours?</h2>
-        <p class="lead">€199. Includes 3 months of iCollar+. More than one dog? Each extra iCollar is €179, with iCollar+ at half price.<sup><a href="#fn7">7</a></sup></p>
+        <p class="lead">€199. Includes 3 months of iCollar+.</p>
       </div>
 
-      <div class="buy-grid">
-        <div class="buy-visual" data-reveal>
+      <div class="buy-grid" data-slide>
+        <div class="buy-visual">
           <div class="buy-photos" id="buyPhotos" data-color="tan">
-            <img class="cp cp-tan is-on" src="assets/collar-tan.webp" alt="" width="1536" height="1024" loading="lazy">
-            <img class="cp cp-espresso" src="assets/collar-espresso.webp" alt="" width="1536" height="1024" loading="lazy">
-            <img class="cp cp-sage" src="assets/collar-sage.webp" alt="" width="1536" height="1024" loading="lazy">
+            <img class="cp cp-tan is-on" src="assets/collar-tan.webp" alt="iCollar in Heritage Tan." width="1536" height="1024">
+            <img class="cp cp-espresso" src="assets/collar-espresso.webp" alt="iCollar in Espresso." width="1536" height="1024">
+            <img class="cp cp-sage" src="assets/collar-sage.webp" alt="iCollar in Sage." width="1536" height="1024">
           </div>
           <p class="buy-caption" id="buyCaption">iCollar · Heritage Tan · M</p>
         </div>
 
-        <form class="buy-panel" id="buyForm" data-reveal>
+        <form class="buy-panel" id="buyForm">
           <fieldset>
-            <legend>Colour. <span>Pick your favourite.</span></legend>
+            <legend>Colour.</legend>
             <div class="opt-row opt-colors">
               <label class="opt"><input type="radio" name="color" value="tan" id="c-tan" checked><span class="opt-box"><i class="dotc" style="--sw:#b3713f"></i>Heritage Tan</span></label>
               <label class="opt"><input type="radio" name="color" value="espresso" id="c-esp"><span class="opt-box"><i class="dotc" style="--sw:#4a2c1f"></i>Espresso</span></label>
@@ -695,7 +492,7 @@
             </div>
           </fieldset>
           <fieldset>
-            <legend>Size. <span>Measure their neck, then add two fingers.</span></legend>
+            <legend>Size.</legend>
             <div class="opt-row">
               <label class="opt"><input type="radio" name="size" value="S" id="s-s"><span class="opt-box"><b>S</b><small>28–36 cm</small></span></label>
               <label class="opt"><input type="radio" name="size" value="M" id="s-m" checked><span class="opt-box"><b>M</b><small>36–46 cm</small></span></label>
@@ -703,94 +500,57 @@
             </div>
           </fieldset>
           <fieldset>
-            <legend>iCollar+ <span>After your 3 included months.</span></legend>
-            <div class="opt-row opt-plans">
-              <label class="opt"><input type="radio" name="plan" value="year" id="p-year" checked><span class="opt-box"><b>Yearly</b><small>€59/year · save 18%</small></span></label>
-              <label class="opt"><input type="radio" name="plan" value="month" id="p-month"><span class="opt-box"><b>Monthly</b><small>€5.99/month</small></span></label>
+            <legend>Dogs.</legend>
+            <div class="opt-row">
+              <label class="opt"><input type="radio" name="dogs" value="1" id="d-1" checked><span class="opt-box"><b>1 dog</b><small>€199</small></span></label>
+              <label class="opt"><input type="radio" name="dogs" value="2" id="d-2"><span class="opt-box"><b>2 dogs</b><small>2nd €179</small></span></label>
+              <label class="opt"><input type="radio" name="dogs" value="3" id="d-3"><span class="opt-box"><b>3 dogs</b><small>3rd 50% off</small></span></label>
             </div>
           </fieldset>
           <fieldset>
-            <legend>Dogs. <span>Extra dogs save.</span></legend>
-            <div class="opt-row">
-              <label class="opt"><input type="radio" name="dogs" value="1" id="d-1" checked><span class="opt-box"><b>1 dog</b><small>€199</small></span></label>
-              <label class="opt"><input type="radio" name="dogs" value="2" id="d-2"><span class="opt-box"><b>2 dogs</b><small>2nd for €179</small></span></label>
-              <label class="opt"><input type="radio" name="dogs" value="3" id="d-3"><span class="opt-box"><b>3 dogs</b><small>3rd for €179</small></span></label>
+            <legend>iCollar+ <span>after 3 months.</span></legend>
+            <div class="opt-row opt-plans">
+              <label class="opt"><input type="radio" name="plan" value="year" id="p-year" checked><span class="opt-box"><b>Yearly</b><small>€59/year per dog</small></span></label>
+              <label class="opt"><input type="radio" name="plan" value="month" id="p-month"><span class="opt-box"><b>Monthly</b><small>€5.99/month per dog</small></span></label>
             </div>
           </fieldset>
           <div class="summary">
             <div class="sum-row"><span>Today</span><strong id="sumToday">€199.00</strong></div>
             <div class="sum-row sub"><span id="sumPlanLabel">From month 4: iCollar+ yearly</span><span id="sumPlan">€59.00/year</span></div>
-            <div class="sum-row sub"><span>That's about</span><span id="sumDaily">€0.16 a day</span></div>
           </div>
           <button class="btn btn-primary btn-block" id="addBag" type="submit">Add to Bag</button>
-          <p class="fine" id="bagMsg" aria-live="polite">Free returns within 30 days.</p>
+          <p class="fine" id="bagMsg" aria-live="polite"></p>
         </form>
       </div>
 
-      <div class="compare" data-reveal>
+      <div class="compare" data-slide>
         <div class="cmp-col">
           <h3>iCollar</h3>
-          <p class="cmp-price">€199 once. Works without a plan.</p>
+          <p class="cmp-price">€199 once</p>
           <ul>
-            <li>Smart ID display and mood light</li>
-            <li>NFC tap-to-contact for finders</li>
-            <li>Flashlight and heat alerts nearby</li>
-            <li>Activity and rest when your phone is nearby</li>
-            <li>Bluetooth finder network</li>
+            <li>Smart ID screen and light bar</li>
+            <li>Flashlight and tap to contact</li>
+            <li>Activity and rest when you're nearby</li>
           </ul>
         </div>
         <div class="cmp-col cmp-plus">
           <h3>iCollar+</h3>
-          <p class="cmp-price">€5.99/month or €59/year. Half price for extra dogs.</p>
+          <p class="cmp-price">€5.99 a month or €59 a year</p>
           <ul>
-            <li>Live GPS location, anywhere with coverage</li>
-            <li>Follow-Me Zone and instant alerts</li>
-            <li>Lost Mode and mood alerts on your phone</li>
-            <li>iCollar Intelligence and vet reports</li>
-            <li>Family sharing for up to 5 people</li>
+            <li>Live GPS and the Follow-Me Zone</li>
+            <li>Instant alerts and Lost Mode</li>
+            <li>Mood alerts and weekly wellbeing</li>
+            <li>Family sharing</li>
           </ul>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FINALE ============ -->
-  <section id="finale" class="finale chapter dark" data-title="iCollar">
-    <div class="wrap finale-inner">
-      <svg class="finale-logo" aria-hidden="true" data-reveal><use href="#logo"/></svg>
-      <h2 class="finale-title" data-reveal>iCollar</h2>
-      <p class="finale-tag" data-reveal>A timeless look. A closer connection.</p>
-      <div class="hero-ctas" data-reveal>
-        <a class="btn btn-primary" href="#buy">Buy</a>
-        <button class="btn btn-ghost-dark" id="playFilm2" type="button"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg> Watch the film</button>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer">
-  <div class="wrap">
-    <ol class="footnotes">
-      <li id="fn1">Up to 7 days is a design target with the always-on display in low-power mode. Live tracking, the flashlight and the light bar use more power.</li>
-      <li id="fn2">Live location, alerts and Lost Mode need an iCollar+ plan and mobile network coverage. GPS accuracy varies with surroundings. Tap to contact uses NFC, which works with most modern smartphones, even when the collar's battery is empty.</li>
-      <li id="fn3">The Follow-Me Zone is an alert system, not a fence. The return cue is an optional vibration that dogs learn with reward-based training; it is off by default and cannot guarantee recall. iCollar never uses electric shock. Use a lead or a secure fence where needed.</li>
-      <li id="fn4">Wellbeing insights are estimates that help you notice changes in your dog's routine. They are not medical measurements or a diagnosis. Talk to your vet about any concern.</li>
-      <li id="fn5">iCollar Intelligence summarises patterns in plain language. It cannot read your dog's thoughts or translate barking.</li>
-      <li id="fn6">Sizes, minimum dog weight, materials and water resistance are design targets, still to be tested for fit and comfort. Check the fit regularly.</li>
-      <li id="fn7">Every new iCollar includes 3 months of iCollar+. After that, €5.99 a month or €59 a year. Extra iCollars cost €179 each, with iCollar+ at half price. Cancel any time.</li>
-      <li id="fn8">The automatic mood light estimates tension from heart rate and movement. iCollar cannot measure adrenaline or read your dog's mind, and a green light never guarantees that a dog is safe to approach. Heart-rate sensing must be tested on different breeds, coats and sizes. Always ask the owner before touching a dog.</li>
-      <li id="fn9">The finder network relies on other iCollar owners' phones nearby. Locations are encrypted and anonymous, so those owners never see your dog's location or who you are.</li>
-    </ol>
-    <div class="foot-bottom">
-      <p class="foot-brand"><svg aria-hidden="true"><use href="#logo"/></svg> iCollar</p>
-      <p>iCollar is a concept product created for an English class presentation. It is not for sale and this site takes no orders or payments. Milo's data, the map and all app screens are simulations.</p>
-    </div>
-  </div>
-</footer>
-
-<!-- ============ FILM OVERLAY ============ -->
+<!-- ============ FILM (plays muted) ============ -->
 <div class="film" id="film" role="dialog" aria-modal="true" aria-label="iCollar film" hidden>
-  <video class="film-video" id="filmVideo" src="assets/icollar-film.mp4" playsinline preload="none"></video>
+  <video class="film-video" id="filmVideo" src="assets/icollar-film.mp4" poster="assets/family-dusk.webp" muted playsinline preload="none"></video>
   <div class="film-ui">
     <div class="film-progress" aria-hidden="true"><span id="filmBar"></span></div>
     <button class="film-btn" id="filmReplay" type="button">Replay</button>
@@ -799,15 +559,15 @@
 </div>
 
 <!-- ============ PRESENTER ============ -->
-<div class="presenter" id="presenter" aria-live="polite">
-  <button class="pres-toggle" id="presToggle" type="button" aria-pressed="false" title="Presenter mode (P)">
-    <span class="pt-dot" aria-hidden="true"></span><span class="pt-label">Present</span>
-  </button>
+<div class="presenter on" id="presenter" aria-live="polite">
   <div class="pres-bar" id="presBar">
-    <button class="pres-nav" id="presPrev" type="button" aria-label="Previous section">‹</button>
-    <span class="pres-title" id="presTitle">1 / 13 · Introducing iCollar</span>
-    <button class="pres-nav" id="presNext" type="button" aria-label="Next section">›</button>
+    <button class="pres-nav" id="presPrev" type="button" aria-label="Previous">‹</button>
+    <span class="pres-title" id="presTitle">iCollar</span>
+    <button class="pres-nav" id="presNext" type="button" aria-label="Next">›</button>
   </div>
+  <button class="pres-toggle" id="presToggle" type="button" aria-pressed="true" title="Click-to-advance presenting (P)">
+    <span class="pt-dot" aria-hidden="true"></span><span class="pt-label">Presenting</span>
+  </button>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

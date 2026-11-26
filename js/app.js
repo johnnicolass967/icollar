@@ -20,32 +20,35 @@
   }
 
   /* ---------------- smooth scrolling ---------------- */
-  let scrollAnim = null;
-  function scrollToY(y, duration = 1000) {
-    y = clamp(y, 0, document.documentElement.scrollHeight - window.innerHeight);
+  const nav = $('#nav');
+  const navH = () => nav.offsetHeight;
+  const absTop = el => el.getBoundingClientRect().top + window.scrollY;
+  let scrollAnim = null, pendingY = null;
+  function scrollToY(y, duration = 760) {
+    y = clamp(Math.round(y), 0, document.documentElement.scrollHeight - window.innerHeight);
     if (scrollAnim) cancelAnimationFrame(scrollAnim);
     if (reduceMotion) { window.scrollTo(0, y); return; }
     const start = window.scrollY, dist = y - start, t0 = performance.now();
-    const d = clamp(Math.abs(dist) * 0.6, 500, duration);
+    const d = clamp(Math.abs(dist) * 0.5, 380, duration);
+    pendingY = y;
     const step = now => {
       const t = clamp((now - t0) / d, 0, 1);
       window.scrollTo(0, start + dist * easeIO(t));
-      if (t < 1) scrollAnim = requestAnimationFrame(step); else scrollAnim = null;
+      if (t < 1) scrollAnim = requestAnimationFrame(step);
+      else { scrollAnim = null; pendingY = null; }
     };
     scrollAnim = requestAnimationFrame(step);
   }
-  const absTop = el => el.getBoundingClientRect().top + window.scrollY;
+  const sectionY = sec => (sec.id === 'hero' ? 0 : absTop(sec) - navH());
 
   $$('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
       const id = a.getAttribute('href').slice(1);
       const target = id && document.getElementById(id);
       if (!target) return;
-      if (target.closest('.footnotes')) return; // let footnote jumps be instant
       e.preventDefault();
-      const navH = $('#nav').offsetHeight;
-      const isScene = target.classList.contains('scene');
-      scrollToY(absTop(target) - (isScene || id === 'hero' ? 0 : navH * 0));
+      if (a.dataset.branch) a.classList.add('visited');
+      scrollToY(target.classList.contains('chapter') ? sectionY(target) : absTop(target) - navH() - 20);
     });
   });
 
@@ -55,144 +58,110 @@
   revealEls.forEach(el => {
     const p = el.parentElement;
     const i = parents.get(p) || 0;
-    el.style.setProperty('--d', `${Math.min(i, 5) * 90}ms`);
+    el.style.setProperty('--d', `${Math.min(i, 5) * 70}ms`);
     parents.set(p, i + 1);
     if (!reduceMotion && el.getBoundingClientRect().top > window.innerHeight * 0.95) el.classList.add('pre');
   });
   const revealIO = new IntersectionObserver(entries => {
     entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        e.target.classList.remove('pre');
-        revealIO.unobserve(e.target);
-      }
+      if (e.isIntersecting) { e.target.classList.add('in'); e.target.classList.remove('pre'); revealIO.unobserve(e.target); }
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
   revealEls.forEach(el => revealIO.observe(el));
 
-  /* ---------------- story: scroll-lit words ---------------- */
-  const storyText = $('#storyText');
-  const words = storyText.textContent.trim().split(/\s+/);
-  const accentFrom = words.indexOf('So');
-  storyText.innerHTML = words.map((w, i) => `<span class="w${i >= accentFrom ? ' accent' : ''}">${w}</span>`).join(' ');
-  const wordEls = $$('.w', storyText);
-
-  /* ---------------- Milo zoom scene ---------------- */
-  const milo = $('#milo');
-  const miloPhoto = $('#miloPhoto');
-  const miloCaps = $$('.milo-cap');
-  let miloGeo = { tx: 0, ty: 0 };
-  function measureMilo() {
-    const vw = window.innerWidth, vh = window.innerHeight;
-    const w = Math.max(vw, vh * 1122 / 1402);
-    const h = w * 1402 / 1122;
-    miloGeo = { tx: w * (0.5 - 0.628), ty: h * (0.5 - 0.651) };
+  /* ---------------- why we made it: typed on click ---------------- */
+  const storyEl = $('#storyText');
+  const storyHint = $('#storyHint');
+  const STORY = storyEl.textContent.trim();
+  const ACCENT = STORY.indexOf('So we built');
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let typed = 0, typing = null;
+  function paintStory(n) {
+    const shown = STORY.slice(0, n), rest = STORY.slice(n);
+    const plain = shown.slice(0, Math.min(n, ACCENT)), acc = n > ACCENT ? shown.slice(ACCENT) : '';
+    storyEl.innerHTML = esc(plain) + (acc ? `<span class="accent">${esc(acc)}</span>` : '') +
+      (n > 0 && n < STORY.length ? '<span class="caret"></span>' : '') + `<span class="ghost">${esc(rest)}</span>`;
   }
+  const storyDone = () => typed >= STORY.length;
+  function typeStory() {
+    storyHint.hidden = true;
+    if (typing) { clearInterval(typing); typing = null; typed = STORY.length; paintStory(typed); return; }
+    if (storyDone()) return;
+    if (reduceMotion) { typed = STORY.length; paintStory(typed); return; }
+    typing = setInterval(() => {
+      typed = Math.min(STORY.length, typed + 1);
+      paintStory(typed);
+      if (storyDone()) { clearInterval(typing); typing = null; }
+    }, 17);
+  }
+  paintStory(0);
 
   /* ---------------- per-frame scroll work ---------------- */
-  const nav = $('#nav');
   const bar = $('#progressBar');
   const chapters = $$('.chapter');
   const navLinks = $$('.nav-links a');
   const linked = new Set(navLinks.map(a => a.getAttribute('href').slice(1)));
-  const sceneProgress = el => {
-    const r = el.getBoundingClientRect();
-    const total = r.height - window.innerHeight;
-    return total > 0 ? clamp(-r.top / total, 0, 1) : 0;
-  };
-
+  const BRANCHES = ['location', 'health', 'display'];
+  const HUB = 'purpose', AFTER_HUB = 'everyday';
   let ticking = false;
-  function onScroll() {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  function currentChapter(probeY) {
+    let cur = chapters[0];
+    for (const c of chapters) { const r = c.getBoundingClientRect(); if (r.top <= probeY && r.bottom > probeY) { cur = c; break; } }
+    return cur;
   }
   function update() {
     ticking = false;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
-
-    // nav colour + active link
-    const probe = nav.offsetHeight / 2;
-    let current = chapters[0];
-    for (const c of chapters) {
-      const r = c.getBoundingClientRect();
-      if (r.top <= probe && r.bottom > probe) { current = c; break; }
-    }
-    nav.classList.toggle('on-dark', current.classList.contains('dark') || current.id === 'milo');
-    const mid = window.innerHeight * 0.45;
-    let activeIdx = -1;
-    chapters.forEach((c, i) => { if (c.getBoundingClientRect().top <= mid) activeIdx = i; });
-    let activeId = null;
-    for (let i = activeIdx; i >= 0; i--) { if (linked.has(chapters[i].id)) { activeId = chapters[i].id; break; } }
-    if (activeId === 'story' || chapters[activeIdx]?.id === 'purpose' || chapters[activeIdx]?.id === 'milo') activeId = 'story';
-    navLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === `#${activeId}`));
-
-    // story words
-    const sp = sceneProgress($('#story'));
-    const lit = Math.round(clamp(sp * 1.25, 0, 1) * wordEls.length);
-    wordEls.forEach((w, i) => w.classList.toggle('lit', i < lit));
-
-    // milo zoom
-    const mp = sceneProgress(milo);
-    const z = easeIO(clamp((mp - 0.3) / 0.62, 0, 1));
-    miloPhoto.style.setProperty('--s', (lerp(1.04, 2.7, z) + (1 - z) * mp * 0.12).toFixed(4));
-    miloPhoto.style.setProperty('--tx', `${(miloGeo.tx * z).toFixed(1)}px`);
-    miloPhoto.style.setProperty('--ty', `${(miloGeo.ty * z).toFixed(1)}px`);
-    miloCaps.forEach(c => {
-      const from = parseFloat(c.dataset.from), to = parseFloat(c.dataset.to);
-      c.classList.toggle('on', mp >= from && mp < to);
-    });
-
+    const top = currentChapter(navH() / 2);
+    nav.classList.toggle('on-dark', top.classList.contains('dark'));
+    const mid = currentChapter(window.innerHeight * 0.45);
+    navLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === `#${mid.id}` && linked.has(mid.id)));
+    if (BRANCHES.includes(mid.id)) { const card = $(`.purpose-card[data-branch="${mid.id}"]`); if (card) card.classList.add('visited'); }
     updatePresenterTitle();
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', () => { measureMilo(); buildStops(); onScroll(); });
+  window.addEventListener('resize', () => { buildStops(); onScroll(); });
 
-  /* ---------------- colour (shared by design, display, buy) ---------------- */
-  const COLORS = { tan: 'Heritage Tan', espresso: 'Espresso', sage: 'Sage' };
-  const swatches = $$('.swatch');
-  function setColor(c, from) {
-    if (!COLORS[c]) return;
-    $$('#colorPhotos .cp, #buyPhotos .cp').forEach(img => img.classList.toggle('is-on', img.classList.contains(`cp-${c}`)));
-    swatches.forEach(s => s.setAttribute('aria-checked', String(s.dataset.color === c)));
-    $('#swatchName').textContent = COLORS[c];
-    $('#details').dataset.color = c;
-    $('#screenStage').dataset.color = c;
-    if (from !== 'buy') { const r = $(`#buyForm input[name="color"][value="${c}"]`); if (r) r.checked = true; }
-    updateSummary();
-  }
-  swatches.forEach((s, i) => {
-    s.addEventListener('click', () => setColor(s.dataset.color));
-    s.addEventListener('keydown', e => {
-      if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
-      e.preventDefault();
-      const n = swatches[(i + (e.key === 'ArrowRight' ? 1 : swatches.length - 1)) % swatches.length];
-      n.focus(); setColor(n.dataset.color);
-    });
-  });
-
-  /* ---------------- Smart ID display ---------------- */
+  /* ---------------- Smart ID display, light bar and flashlight ---------------- */
   const screen = $('#screen');
   const moduleEl = $('#module');
+  const screenStage = $('#screenStage');
   const scrName = $('#scrName');
   const scrPill = $('#scrPill');
   const nameInput = $('#nameInput');
   const finder = $('#finder');
   const PILL = { friendly: 'Friendly', training: 'In training', space: 'Needs space', noapproach: 'Do not approach' };
-  const GLOW = { friendly: 'green', training: 'yellow', space: 'yellow', noapproach: 'red' };
-  const disp = { msg: 'friendly', lost: false, light: true, empty: false };
+  const GLOW = { friendly: 'green', training: 'blue', space: 'yellow', noapproach: 'red' };
+  const GLOW_COL = { green: '#5fc35a', blue: '#3d8bff', yellow: '#ffc21a', red: '#ff3b30', flash: '#ffffff', lost: '#ffffff', off: '#4a4540' };
+  const GLOW_NAME = { green: 'Green', blue: 'Blue', yellow: 'Yellow', red: 'Red', flash: 'Flashlight', lost: 'Flashing', off: 'Off' };
+  const disp = { msg: 'friendly', lost: false, light: true, flash: false, empty: false, tense: false };
   let finderTimers = [], idleTimer = null;
 
   function dogName() { return (nameInput.value.trim() || 'Milo'); }
+  function currentGlow() {
+    if (disp.empty) return 'off';
+    if (disp.lost) return 'lost';
+    if (disp.tense) return 'red';
+    if (disp.flash) return 'flash';
+    return disp.light ? GLOW[disp.msg] : 'off';
+  }
   function renderDevice() {
-    scrPill.textContent = disp.lost ? "I'm lost" : PILL[disp.msg];
-    moduleEl.dataset.glow = disp.lost ? 'lost' : GLOW[disp.msg];
-    moduleEl.classList.toggle('light-on', disp.light && !disp.empty);
+    const g = currentGlow();
+    moduleEl.dataset.glow = g === 'off' ? GLOW[disp.msg] : g;
+    moduleEl.classList.toggle('light-on', g !== 'off');
+    screenStage.classList.toggle('flash-on', g === 'flash');
+    scrPill.textContent = disp.lost ? "I'm lost" : disp.tense ? 'Stay back' : PILL[disp.msg];
+    screen.dataset.msg = disp.tense ? 'noapproach' : disp.msg;
+    const hl = $('#hrLight');
+    hl.style.setProperty('--hl', GLOW_COL[g]);
+    $('em', hl).textContent = GLOW_NAME[g] + (disp.tense ? ' (auto)' : '');
   }
   function wake() {
     screen.classList.remove('ambient');
     clearTimeout(idleTimer);
-    // always-on display: after a quiet moment it drops to low power but stays readable
-    idleTimer = setTimeout(() => { if (screen.dataset.view === 'home') screen.classList.add('ambient'); }, 12000);
+    idleTimer = setTimeout(() => { if (screen.dataset.view === 'home') screen.classList.add('ambient'); }, 15000);
   }
   function setView(v) {
     if (disp.empty && v !== 'off') v = 'off';
@@ -208,38 +177,27 @@
     const n = dogName();
     scrName.textContent = n.toUpperCase();
     $('#idName').textContent = n;
-    renderNight();
   });
   $$('.screen-controls .chip').forEach(chip => {
     chip.addEventListener('click', () => {
       disp.msg = chip.dataset.msg;
       $$('.screen-controls .chip').forEach(c => c.setAttribute('aria-checked', String(c === chip)));
-      screen.dataset.msg = disp.msg;
       renderDevice();
       setView('home');
     });
   });
-  $('#lostToggle').addEventListener('click', e => {
-    disp.lost = !disp.lost;
-    e.currentTarget.setAttribute('aria-pressed', String(disp.lost));
-    screen.classList.toggle('lost', disp.lost);
-    renderDevice();
-    setView('home');
-    if (disp.lost) toast(`Lost Mode on. ${dogName()}'s screen and flashing light now ask finders to tap their phone.`);
-  });
-  $('#lightToggle').addEventListener('click', e => {
-    disp.light = !disp.light;
-    e.currentTarget.setAttribute('aria-pressed', String(disp.light));
-    renderDevice();
-  });
-  $('#battToggle').addEventListener('click', e => {
-    disp.empty = !disp.empty;
-    e.currentTarget.setAttribute('aria-pressed', String(disp.empty));
-    finder.classList.remove('show');
-    renderDevice();
-    setView(disp.empty ? 'off' : 'home');
-    if (disp.empty) toast("Battery empty: the screen and light are off. Now tap a finder's phone on the collar.");
-  });
+  function toggle(id, key, after) {
+    $(id).addEventListener('click', e => {
+      disp[key] = !disp[key];
+      e.currentTarget.setAttribute('aria-pressed', String(disp[key]));
+      if (after) after(disp[key]);
+      renderDevice();
+    });
+  }
+  toggle('#flashToggle', 'flash');
+  toggle('#lightToggle', 'light');
+  toggle('#lostToggle', 'lost', on => { screen.classList.toggle('lost', on); setView('home'); });
+  toggle('#battToggle', 'empty', on => { finder.classList.remove('show'); setView(on ? 'off' : 'home'); });
 
   function finderTap() {
     finderTimers.forEach(clearTimeout); finderTimers = [];
@@ -248,9 +206,7 @@
     if (!disp.empty) setView('nfc');
     finderTimers.push(setTimeout(() => {
       $('#finderTitle').textContent = `You found ${n}!`;
-      $('#finderText').textContent = disp.empty
-        ? `The collar's battery is empty, but its NFC chip still works. ${n}'s owner now knows where you are.`
-        : `${n}'s owner now knows where you are. Thank you for helping.`;
+      $('#finderText').textContent = disp.empty ? `The battery is empty, but the tap still works.` : `${n}'s owner can now see where you are.`;
       const call = $('#finderCall');
       call.textContent = `Call ${n}'s owner`;
       call.disabled = false;
@@ -267,58 +223,11 @@
     finderTimers.push(setTimeout(() => { b.textContent = 'Connected'; }, 2200));
   });
   $('#finderClose').addEventListener('click', () => { finderTimers.forEach(clearTimeout); finder.classList.remove('show'); });
-  screen.addEventListener('click', e => {
-    if (screen.dataset.view === 'off' && !e.target.closest('button')) finderTap();
-  });
+  screen.addEventListener('click', e => { if (screen.dataset.view === 'off' && !e.target.closest('button')) finderTap(); });
   $('#scrInfo').addEventListener('click', e => { e.stopPropagation(); setView('id'); });
   $('#scrBack').addEventListener('click', e => { e.stopPropagation(); setView('home'); });
-  renderDevice();
 
-  /* ---------------- Mood light, flashlight and heart rate ---------------- */
-  const nightCard = $('#nightCard');
-  const showPhoto = $('#showPhoto');
-  const LC = { off: '#4a4540', green: '#5fc35a', yellow: '#ffc21a', red: '#ff3b30', white: '#fffaf0' };
-  const LNAME = { off: 'Off', green: 'Green', yellow: 'Yellow', red: 'Red', white: 'Flashlight' };
-  const PHOTO = { off: 'off', green: 'off', red: 'off', yellow: 'yellow', white: 'white' };
-  const LPILL = { green: 'Friendly', yellow: 'Needs space', red: 'Stay back' };
-  const light = { mode: 'green', pill: 'green', auto: false };
-  const lmBtns = $$('.lm');
-  function renderNight() {
-    const mode = light.auto ? 'red' : light.mode;
-    if (LPILL[mode]) light.pill = mode;
-    nightCard.dataset.light = mode;
-    showPhoto.dataset.light = mode;
-    showPhoto.style.setProperty('--lc', LC[mode]);
-    $$('.sp', showPhoto).forEach(img => img.classList.toggle('is-on', img.classList.contains(`sp-${PHOTO[mode]}`)));
-    nightCard.style.setProperty('--lc', LC[mode]);
-    nightCard.style.setProperty('--pc', LC[light.pill]);
-    $('#csoPill').textContent = LPILL[light.pill];
-    $('#csoName').textContent = dogName().toUpperCase();
-    lmBtns.forEach(b => b.setAttribute('aria-checked', String(b.dataset.light === light.mode)));
-    const hl = $('#hrLight');
-    hl.style.setProperty('--hl', LC[mode]);
-    $('em', hl).textContent = light.auto ? 'Red (auto)' : LNAME[mode];
-  }
-  lmBtns.forEach((b, i) => {
-    b.addEventListener('click', () => { light.mode = b.dataset.light; renderNight(); });
-    b.addEventListener('keydown', e => {
-      if (!['ArrowDown', 'ArrowUp'].includes(e.key)) return;
-      e.preventDefault();
-      const n = lmBtns[(i + (e.key === 'ArrowDown' ? 1 : lmBtns.length - 1)) % lmBtns.length];
-      n.focus(); n.click();
-    });
-  });
-  const distInput = $('#distance');
-  function renderDistance() {
-    const d = +distInput.value;
-    const ns = clamp(2 / d, 0.066, 1);
-    nightCard.style.setProperty('--ns', ns.toFixed(3));
-    nightCard.style.setProperty('--gk', Math.pow(ns, -0.62).toFixed(3));
-    $('#distOut').textContent = `${d} m`;
-    $('#distOut2').textContent = `${d} m`;
-  }
-  distInput.addEventListener('input', renderDistance);
-
+  /* ---------------- heart rate: automatic red light ---------------- */
   const HR_TENSE = 140;
   const mood = { bpm: 86, target: 86, motion: 'Resting', hist: [], timer: null, calmTimer: null, label: 'Calm' };
   for (let i = 0; i < 90; i++) mood.hist.push(85 + Math.sin(i / 2.5) * 2 + Math.random() * 2);
@@ -343,9 +252,9 @@
       $('#hrMood').textContent = label;
       const tense = label === 'Tense';
       hrCard.dataset.state = tense ? 'tense' : 'calm';
-      hrAlert.textContent = `${dogName()} seems tense. The light bar turned red to keep people back, and we let you know.`;
+      hrAlert.textContent = `${dogName()} seems tense. The light bar turned red.`;
       hrAlert.classList.toggle('show', tense);
-      if (tense !== light.auto) { light.auto = tense; renderNight(); }
+      if (tense !== disp.tense) { disp.tense = tense; renderDevice(); }
     }
     drawHr();
   }
@@ -364,8 +273,7 @@
   $('#moodPlay').addEventListener('click', () => setMood('play'));
   $('#moodTense').addEventListener('click', () => setMood('tense'));
   $('#moodCalm').addEventListener('click', () => setMood('calm'));
-  renderNight();
-  renderDistance();
+  renderDevice();
   drawHr();
 
   /* ---------------- Follow-Me Zone simulation ---------------- */
@@ -562,225 +470,108 @@
   });
   drawSim();
 
-  /* ---------------- Wellbeing + iCollar Intelligence ---------------- */
+
+  /* ---------------- Wellbeing: a typical week, one day at a time ---------------- */
+  const DAYS = [
+    { d: 'Monday', s: 'Mon', act: 92, rest: 13.0, dist: 4.4, note: 'A normal, happy day.' },
+    { d: 'Tuesday', s: 'Tue', act: 85, rest: 13.4, dist: 3.9, note: 'Right on his usual routine.' },
+    { d: 'Wednesday', s: 'Wed', act: 95, rest: 12.8, dist: 4.6, note: 'Extra play time in the park.' },
+    { d: 'Thursday', s: 'Thu', act: 80, rest: 13.6, dist: 3.6, note: 'A slightly calmer day.' },
+    { d: 'Friday', s: 'Fri', act: 90, rest: 13.1, dist: 4.2, note: 'Activity goal reached exactly.' },
+    { d: 'Saturday', s: 'Sat', act: 118, rest: 12.4, dist: 6.1, note: 'Most active day of the week: a long hike.' },
+    { d: 'Sunday', s: 'Sun', act: 74, rest: 14.0, dist: 3.1, note: "A quiet rest day after Saturday's hike." }
+  ];
   const GOALS = { act: 90, rest: 13, dist: 4 };
-  const USUAL = { int: 3, scr: 5 };
-  const SCN = {
-    typical: {
-      act: 88, rest: 13.1, dist: 4.2, int: 3, scr: 5, note: 'Ate normally',
-      bars: [92, 85, 95, 80, 90, 100, 88],
-      insight: "{n}'s week looks just like {n}. Activity, rest and nights are all within his usual range. Keep doing what you're doing."
-    },
-    quiet: {
-      act: 45, rest: 15.0, dist: 1.8, int: 3, scr: 4, note: 'Ate half his breakfast',
-      bars: [90, 88, 86, 62, 51, 47, 45],
-      insight: "{n} has been about 50% less active than usual for three days, and he's resting 2 hours more. You also noted he ate less. This can have simple causes, like hot weather or a change in routine. Keep an eye on him, and if it continues, share this report with your vet."
-    },
-    restless: {
-      act: 84, rest: 11.2, dist: 3.9, int: 9, scr: 14, note: 'Scratching his neck',
-      bars: [90, 86, 88, 85, 82, 86, 84],
-      insight: "{n}'s rest was interrupted 9 times last night, three times more than usual, and he scratched more often than normal. Check his coat and skin for anything unusual. If it continues, share this report with your vet."
-    }
-  };
+  const BAR_MAX = 130;
   const ringC = { ring1: 2 * Math.PI * 84, ring2: 2 * Math.PI * 62, ring3: 2 * Math.PI * 40 };
   Object.entries(ringC).forEach(([id, c]) => { const el = $(`#${id}`); el.style.strokeDasharray = c.toFixed(2); el.style.strokeDashoffset = c.toFixed(2); });
   const barsEl = $('#bars');
-  const barEls = Array.from({ length: 7 }, () => { const b = document.createElement('span'); b.className = 'bar'; b.style.setProperty('--h', '0%'); barsEl.appendChild(b); return b; });
-  let scn = 'typical', healthVisible = false, typeTimer = null;
-  const shown = { act: 0, rest: 0, dist: 0, int: 0, scr: 0 };
-
-  function fill(t) { return t.replace(/\{n\}/g, dogName()); }
-  function countTo(id, key, to, dec) {
-    const el = $(`#${id}`), from = shown[key], t0 = performance.now(), dur = reduceMotion ? 1 : 900;
-    const step = now => {
-      const t = clamp((now - t0) / dur, 0, 1);
-      const v = lerp(from, to, easeIO(t));
-      el.textContent = v.toFixed(dec);
-      if (t < 1) requestAnimationFrame(step); else shown[key] = to;
-    };
-    requestAnimationFrame(step);
-  }
-  function typeText(el, text) {
-    clearTimeout(typeTimer);
-    if (reduceMotion) { el.textContent = text; return; }
-    let i = 0;
-    el.innerHTML = '<span class="caret"></span>';
-    const tick = () => {
-      i = Math.min(text.length, i + 2);
-      el.innerHTML = `${text.slice(0, i)}<span class="caret"></span>`;
-      if (i < text.length) typeTimer = setTimeout(tick, 18);
-      else typeTimer = setTimeout(() => { el.textContent = text; }, 900);
-    };
-    typeTimer = setTimeout(tick, 250);
-  }
-  function renderHealth(animateText) {
-    const d = SCN[scn];
-    $('#ring1').style.strokeDashoffset = (ringC.ring1 * (1 - clamp(d.act / GOALS.act, 0, 1))).toFixed(2);
-    $('#ring2').style.strokeDashoffset = (ringC.ring2 * (1 - clamp(d.rest / GOALS.rest, 0, 1))).toFixed(2);
-    $('#ring3').style.strokeDashoffset = (ringC.ring3 * (1 - clamp(d.dist / GOALS.dist, 0, 1))).toFixed(2);
-    countTo('vAct', 'act', d.act, 0);
-    countTo('vRest', 'rest', d.rest, 1);
-    countTo('vDist', 'dist', d.dist, 1);
-    countTo('vInt', 'int', d.int, 0);
-    countTo('vScr', 'scr', d.scr, 0);
-    $('#vInt').classList.toggle('warn', d.int > USUAL.int * 1.5);
-    $('#vScr').classList.toggle('warn', d.scr > USUAL.scr * 1.5);
-    $('#vNote').textContent = d.note;
-    d.bars.forEach((v, i) => {
-      barEls[i].style.setProperty('--h', `${(v / 120 * 100).toFixed(1)}%`);
-      barEls[i].classList.toggle('low', v < GOALS.act * 0.75);
-    });
-    barsEl.setAttribute('aria-label', `Active minutes for the last seven days: ${d.bars.join(', ')}. Usual is 90.`);
-    const insight = $('#insight');
-    if (animateText) typeText(insight, fill(d.insight)); else insight.textContent = fill(d.insight);
-  }
-  // complete at rest: show the text now, animate the numbers when the card scrolls into view
-  $('#insight').textContent = fill(SCN.typical.insight);
-  const healthIO = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting && !healthVisible) { healthVisible = true; renderHealth(true); healthIO.disconnect(); }
-    });
-  }, { threshold: 0.3 });
-  healthIO.observe($('.health-app'));
-
-  const segBtns = $$('.seg-btn');
-  segBtns.forEach((b, i) => b.addEventListener('click', () => {
-    scn = b.dataset.scn;
-    segBtns.forEach(x => x.setAttribute('aria-selected', String(x === b)));
-    $('.seg').dataset.i = i;
-    healthVisible = true;
-    renderHealth(true);
-    $('#chat').innerHTML = '';
-    $$('.ask-chips .chip').forEach(c => c.classList.remove('is-on'));
-  }));
-  $('#vetBtn').addEventListener('click', () => toast(`Vet report ready: 14 days of ${dogName()}'s activity, rest and your notes. (Concept demo)`));
-
-  function answer(q) {
-    const d = SCN[scn], n = dogName();
-    const avg = Math.round(d.bars.reduce((a, b) => a + b, 0) / d.bars.length);
-    if (q === 'week') return fill(d.insight);
-    if (q === 'exercise') {
-      if (scn === 'quiet') return `Not this week. ${n} averaged ${avg} active minutes a day, down from his usual 90, and only about 45 on each of the last three days. Try a shorter, easy walk and see how he responds.`;
-      if (scn === 'restless') return `Yes. His daytime activity is normal at about ${avg} minutes a day. The change this week is at night, not during the day.`;
-      return `Yes. ${n} averaged ${avg} active minutes a day this week, right on his usual level, and walked about ${d.dist} km a day.`;
+  $('.base', barsEl).style.bottom = `${(GOALS.act / BAR_MAX * 100).toFixed(1)}%`;
+  const dayLabels = $('#days');
+  const barEls = DAYS.map((day, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'bar';
+    b.style.setProperty('--h', `${(day.act / BAR_MAX * 100).toFixed(1)}%`);
+    b.setAttribute('aria-label', `${day.d}: ${day.act} active minutes`);
+    b.addEventListener('click', () => selectDay(i));
+    barsEl.appendChild(b);
+    const l = document.createElement('span'); l.textContent = day.s; dayLabels.appendChild(l);
+    return b;
+  });
+  const fmtAct = m => `${Math.floor(m / 60)} h ${m % 60} min`;
+  const fmtRest = r => `${Number.isInteger(r) ? r : r.toFixed(1)} h`;
+  let dayIdx = 6, healthSeen = false;
+  function selectDay(i) {
+    dayIdx = (i + DAYS.length) % DAYS.length;
+    const d = DAYS[dayIdx];
+    barEls.forEach((b, k) => { b.classList.toggle('is-sel', k === dayIdx); b.setAttribute('aria-pressed', String(k === dayIdx)); });
+    $$('span', dayLabels).forEach((s, k) => s.classList.toggle('is-sel', k === dayIdx));
+    $('#dayTitle').textContent = d.d;
+    $('#vAct').textContent = fmtAct(d.act);
+    $('#vRest').textContent = fmtRest(d.rest);
+    $('#vDist').textContent = `${d.dist} km`;
+    $('#dayNote').textContent = d.note;
+    if (healthSeen) {
+      $('#ring1').style.strokeDashoffset = (ringC.ring1 * (1 - clamp(d.act / GOALS.act, 0, 1))).toFixed(2);
+      $('#ring2').style.strokeDashoffset = (ringC.ring2 * (1 - clamp(d.rest / GOALS.rest, 0, 1))).toFixed(2);
+      $('#ring3').style.strokeDashoffset = (ringC.ring3 * (1 - clamp(d.dist / GOALS.dist, 0, 1))).toFixed(2);
     }
-    return `Here's a summary for your vet:<ul><li>Active: ${avg} min a day (usual 90)</li><li>Rest: ${d.rest.toFixed(1)} h a day (usual 13)</li><li>Rest interruptions: ${d.int} a night (usual 3)</li><li>Possible scratching: ${d.scr} times a day (usual 5)</li><li>Your note: ${d.note.toLowerCase()}</li></ul>I can share it as a PDF. These are estimates, not a diagnosis.`;
   }
-  const chat = $('#chat');
-  $$('.ask-chips .chip').forEach(chip => chip.addEventListener('click', () => {
-    $$('.ask-chips .chip').forEach(c => c.classList.toggle('is-on', c === chip));
-    const me = document.createElement('div'); me.className = 'bubble me'; me.textContent = chip.textContent;
-    const ai = document.createElement('div'); ai.className = 'bubble ai'; ai.innerHTML = '<span class="typing" aria-label="Thinking"><i></i><i></i><i></i></span>';
-    chat.append(me, ai);
-    while (chat.children.length > 4) chat.firstElementChild.remove();
-    setTimeout(() => { ai.innerHTML = answer(chip.dataset.q); }, reduceMotion ? 0 : 1000);
-  }));
+  $('#dayPrev').addEventListener('click', () => selectDay(dayIdx - 1));
+  $('#dayNext').addEventListener('click', () => selectDay(dayIdx + 1));
+  selectDay(dayIdx);
+  new IntersectionObserver((es, io) => es.forEach(e => {
+    if (e.isIntersecting) { healthSeen = true; selectDay(dayIdx); io.disconnect(); }
+  }), { threshold: 0.3 }).observe($('.health-app'));
 
   /* ---------------- Everyday tiles ---------------- */
-  const battIO = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { $('.batt-big').classList.add('fill'); battIO.disconnect(); } }), { threshold: 0.5 });
-  battIO.observe($('.t-battery'));
+  new IntersectionObserver((es, io) => es.forEach(e => {
+    if (e.isIntersecting) { $('.batt-big').classList.add('fill'); io.disconnect(); }
+  }), { threshold: 0.5 }).observe($('.t-battery'));
 
   /* ---------------- Buy ---------------- */
+  const COLORS = { tan: 'Heritage Tan', espresso: 'Espresso', sage: 'Sage' };
   const form = $('#buyForm');
+  const euro = v => `€${v.toFixed(2)}`;
   function updateSummary() {
-    if (!form) return;
     const fd = new FormData(form);
     const c = fd.get('color'), size = fd.get('size'), plan = fd.get('plan'), dogs = +fd.get('dogs') || 1;
-    const euro = v => `€${v.toFixed(2)}`;
-    const today = 199 + (dogs - 1) * 179;
-    const planCost = plan === 'year' ? 59 + (dogs - 1) * 29.5 : 5.99 + (dogs - 1) * 2.99;
-    const perDay = plan === 'year' ? planCost / 365 : planCost * 12 / 365;
+    $$('#buyPhotos .cp').forEach(img => img.classList.toggle('is-on', img.classList.contains(`cp-${c}`)));
+    screenStage.dataset.color = c;
+    // 1st collar €199, 2nd €179, 3rd 50% off. iCollar+ is charged for every dog.
+    const today = 199 + (dogs >= 2 ? 179 : 0) + (dogs >= 3 ? 99.5 : 0);
+    const planCost = (plan === 'year' ? 59 : 5.99) * dogs;
     $('#buyCaption').textContent = `iCollar · ${COLORS[c]} · ${size}${dogs > 1 ? ` · ${dogs} collars` : ''}`;
     $('#sumToday').textContent = euro(today);
     $('#sumPlanLabel').textContent = `From month 4: iCollar+ ${plan === 'year' ? 'yearly' : 'monthly'}${dogs > 1 ? `, ${dogs} dogs` : ''}`;
     $('#sumPlan').textContent = `${euro(planCost)}/${plan === 'year' ? 'year' : 'month'}`;
-    $('#sumDaily').textContent = `${euro(perDay)} a day`;
     const btn = $('#addBag');
-    if (btn.dataset.added) { btn.textContent = 'Add to Bag'; delete btn.dataset.added; $('#bagMsg').textContent = 'Free returns within 30 days.'; $('#bagMsg').classList.remove('ok'); }
+    if (btn.dataset.added) { btn.textContent = 'Add to Bag'; delete btn.dataset.added; $('#bagMsg').textContent = ''; $('#bagMsg').classList.remove('ok'); }
   }
-  form.addEventListener('change', e => {
-    if (e.target.name === 'color') setColor(e.target.value, 'buy'); else updateSummary();
-  });
+  form.addEventListener('change', updateSummary);
   form.addEventListener('submit', e => {
     e.preventDefault();
     const btn = $('#addBag');
     btn.textContent = 'Added to Bag ✓';
     btn.dataset.added = '1';
     const msg = $('#bagMsg');
-    msg.textContent = 'Added. iCollar is a concept, so no order was placed.';
+    msg.textContent = 'Added. iCollar is a class concept, so no order was placed.';
     msg.classList.add('ok');
-    toast('Added to Bag. This is a class concept: no order or payment was made.');
   });
   updateSummary();
 
-  /* ---------------- Opening film (top of the page) ---------------- */
-  const introStage = $('#introStage');
-  const introVideo = $('#introVideo');
-  const introPause = $('#introPause'), introMute = $('#introMute');
-  let introSound = false;
-  const setIntro = state => { introStage.dataset.state = state; };
-  async function playIntroWithSound() {
-    introSound = true;
-    introVideo.loop = false;
-    introVideo.currentTime = 0;
-    introVideo.muted = false;
-    try { await introVideo.play(); }
-    catch (_) {
-      introVideo.muted = true;
-      introVideo.play().catch(() => {});
-      toast('The browser blocked sound. Press Unmute to turn it on.');
-    }
-    introMute.textContent = introVideo.muted ? 'Unmute' : 'Mute';
-    introPause.textContent = 'Pause';
-    setIntro('playing');
-  }
-  $('#introPlay').addEventListener('click', playIntroWithSound);
-  introPause.addEventListener('click', () => {
-    if (introVideo.paused) { introVideo.play().catch(() => {}); introPause.textContent = 'Pause'; setIntro('playing'); }
-    else { introVideo.pause(); introPause.textContent = 'Play'; setIntro('paused'); }
-  });
-  introMute.addEventListener('click', () => {
-    introVideo.muted = !introVideo.muted;
-    introMute.textContent = introVideo.muted ? 'Unmute' : 'Mute';
-  });
-  $('#introFull').addEventListener('click', () => {
-    if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
-    if (introStage.requestFullscreen) introStage.requestFullscreen().catch(() => toast('Full screen is not available here.'));
-  });
-  document.addEventListener('fullscreenchange', () => { $('#introFull').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
-  introVideo.addEventListener('timeupdate', () => {
-    if (introSound) $('#introProgress').style.transform = `scaleX(${clamp(introVideo.currentTime / (introVideo.duration || 28), 0, 1)})`;
-  });
-  introVideo.addEventListener('ended', () => {
-    if (!introSound) return;
-    introSound = false;
-    setIntro('preview');
-    $('#introPlayLabel').textContent = 'Watch the film again';
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    setTimeout(() => scrollToY(absTop($('#hero')), 1400), 700);
-  });
-  // the silent preview loops only while the film is on screen
-  new IntersectionObserver(entries => entries.forEach(e => {
-    if (e.isIntersecting) {
-      if (introStage.dataset.state === 'preview') { introVideo.loop = true; introVideo.muted = true; introVideo.play().catch(() => {}); }
-    } else if (!introVideo.paused) {
-      introVideo.pause();
-      if (introSound) { introPause.textContent = 'Play'; setIntro('paused'); }
-    }
-  }), { threshold: 0.2 }).observe(introStage);
-
-  /* ---------------- Film player (Watch the film buttons, F key) ---------------- */
+  /* ---------------- Film (always muted) ---------------- */
   const film = $('#film');
   const filmVideo = $('#filmVideo');
   let lastFocus = null;
   function playFilm() {
+    filmVideo.muted = true;
     filmVideo.currentTime = 0;
-    filmVideo.muted = false;
-    filmVideo.play().catch(() => { filmVideo.muted = true; filmVideo.play().catch(() => {}); });
+    filmVideo.play().catch(() => {});
   }
   function openFilm() {
     lastFocus = document.activeElement;
-    if (!introVideo.paused) introVideo.pause();
     film.hidden = false;
     document.body.style.overflow = 'hidden';
     $('#filmClose').focus();
@@ -796,78 +587,115 @@
     $('#filmBar').style.transform = `scaleX(${clamp(filmVideo.currentTime / (filmVideo.duration || 28), 0, 1)})`;
   });
   $('#playFilm').addEventListener('click', openFilm);
-  $('#playFilm2').addEventListener('click', openFilm);
   $('#filmClose').addEventListener('click', closeFilm);
   $('#filmReplay').addEventListener('click', playFilm);
 
-  /* ---------------- Presenter mode ---------------- */
+  /* ---------------- Presenting: click anywhere for the next part ---------------- */
   const presenter = $('#presenter');
   const presToggle = $('#presToggle');
   const presTitle = $('#presTitle');
+  let presenting = true;
   let stops = [];
   function buildStops() {
-    stops = [];
-    chapters.forEach(c => {
-      const top = absTop(c);
-      const fr = c.dataset.stops ? c.dataset.stops.split(',').map(Number) : [0];
-      const range = c.offsetHeight - window.innerHeight;
-      fr.forEach((f, k) => stops.push({ y: Math.round(top + (range > 0 ? range * f : 0)), title: c.dataset.title, sub: fr.length > 1 ? k + 1 : 0, n: fr.length }));
+    const maxY = document.documentElement.scrollHeight - window.innerHeight;
+    const list = [];
+    chapters.forEach(sec => {
+      list.push({ y: Math.min(Math.round(sectionY(sec)), maxY), sec: sec.id, title: sec.dataset.title });
+      $$('[data-slide]', sec).forEach(el => list.push({ y: Math.min(Math.round(absTop(el) - navH() - 20), maxY), sec: sec.id, title: sec.dataset.title }));
     });
+    list.sort((a, b) => a.y - b.y);
+    stops = list.filter((s, i) => i === 0 || (s.y - list[i - 1].y > 90) || (s.sec !== list[i - 1].sec && s.y > list[i - 1].y));
   }
   function currentStop() {
-    const y = window.scrollY + 4;
+    const y = (pendingY ?? window.scrollY) + 30;
     let idx = 0;
     stops.forEach((s, i) => { if (s.y <= y) idx = i; });
     return idx;
   }
-  function chapterIndex(stopIdx) {
-    const titles = [];
-    stops.slice(0, stopIdx + 1).forEach(s => { if (!titles.includes(s.title)) titles.push(s.title); });
-    return titles.length;
-  }
-  function updatePresenterTitle() {
-    if (!presenter.classList.contains('on') || !stops.length) return;
-    const i = currentStop();
-    const s = stops[i];
-    presTitle.textContent = `${chapterIndex(i)} / ${chapters.length} · ${s.title}`;
-  }
-  function go(delta) {
-    if (!stops.length) buildStops();
-    const i = currentStop();
-    let j = clamp(i + delta, 0, stops.length - 1);
-    // if we're part-way past a stop, "previous" should first return to it
-    if (delta < 0 && window.scrollY > stops[i].y + 40) j = i;
-    scrollToY(stops[j].y, 1200);
-  }
-  function setPresenter(on) {
-    presenter.classList.toggle('on', on);
-    presToggle.setAttribute('aria-pressed', String(on));
-    if (on) { buildStops(); updatePresenterTitle(); toast('Presenter mode: use ← → or Space to move between sections. F plays the film.'); }
-  }
-  presToggle.addEventListener('click', () => setPresenter(!presenter.classList.contains('on')));
-  $('#presPrev').addEventListener('click', () => go(-1));
-  $('#presNext').addEventListener('click', () => go(1));
-
-  document.addEventListener('keydown', e => {
-    if (e.target.closest('input, textarea, select, [contenteditable]')) return;
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (!film.hidden) {
-      if (e.key === 'Escape') { e.preventDefault(); closeFilm(); }
+  const goSection = id => scrollToY(sectionY(document.getElementById(id)));
+  function next(fromClick) {
+    buildStops();
+    const i = currentStop(), s = stops[i];
+    if (s.sec === 'story' && !storyDone()) { typeStory(); return; }
+    if (s.sec === HUB) {
+      if (fromClick) { toast('Pick a question, or press “Next: everyday details”.', 2400); return; }
+      goSection(AFTER_HUB); return;
+    }
+    if (BRANCHES.includes(s.sec)) {
+      const n = stops[i + 1];
+      if (n && n.sec === s.sec) scrollToY(n.y); else goSection(HUB);
       return;
     }
-    const k = e.key.toLowerCase();
-    if (k === 'p') { setPresenter(!presenter.classList.contains('on')); return; }
-    if (k === 'f') { openFilm(); return; }
-    if (!presenter.classList.contains('on')) return;
-    if (['arrowright', 'arrowdown', 'pagedown', ' '].includes(k)) { if (e.target.closest('button, [role="button"], a') && k === ' ') return; e.preventDefault(); go(1); }
-    else if (['arrowleft', 'arrowup', 'pageup'].includes(k)) { e.preventDefault(); go(-1); }
-    else if (k === 'home') { e.preventDefault(); scrollToY(0); }
-    else if (k === 'end') { e.preventDefault(); scrollToY(stops[stops.length - 1].y); }
+    let j = i + 1;
+    while (j < stops.length && BRANCHES.includes(stops[j].sec)) j++;
+    if (j < stops.length) scrollToY(stops[j].y);
+  }
+  function prev() {
+    buildStops();
+    const y = pendingY ?? window.scrollY;
+    const i = currentStop(), s = stops[i];
+    if (y > s.y + 40) { scrollToY(s.y); return; }
+    if (BRANCHES.includes(s.sec)) {
+      const p = stops[i - 1];
+      if (p && p.sec === s.sec) scrollToY(p.y); else goSection(HUB);
+      return;
+    }
+    let j = i - 1;
+    while (j >= 0 && BRANCHES.includes(stops[j].sec)) j--;
+    if (j >= 0) scrollToY(stops[j].y);
+  }
+  function updatePresenterTitle() {
+    if (!presenting || !stops.length) return;
+    presTitle.textContent = stops[currentStop()].title;
+  }
+  function setPresenting(on) {
+    presenting = on;
+    presenter.classList.toggle('on', on);
+    presToggle.setAttribute('aria-pressed', String(on));
+    $('.pt-label', presToggle).textContent = on ? 'Presenting' : 'Present';
+    if (on) { buildStops(); updatePresenterTitle(); }
+    else if (!storyDone() && $('#story').getBoundingClientRect().top < window.innerHeight * 0.6) typeStory();
+  }
+  presToggle.addEventListener('click', () => setPresenting(!presenting));
+  $('#presPrev').addEventListener('click', () => prev());
+  $('#presNext').addEventListener('click', () => next(false));
+
+  // a plain click on the page moves on; clicks on buttons, links and demos never do
+  const INTERACTIVE = 'a, button, input, label, select, textarea, [role="button"], [role="radio"], .phone, .screen-stage, .health-app, .hr-card, .buy-panel, .buy-visual, .presenter, .nav, .film, .toast';
+  let downAt = null;
+  document.addEventListener('pointerdown', e => { downAt = { x: e.clientX, y: e.clientY }; }, true);
+  document.addEventListener('click', e => {
+    if (!presenting || e.button !== 0 || !film.hidden) return;
+    if (e.target.closest(INTERACTIVE)) return;
+    if (downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 6) return;
+    if (String(window.getSelection() || '').trim()) return;
+    next(true);
   });
 
+  document.addEventListener('keydown', e => {
+    const tgt = e.target instanceof Element ? e.target : document.body;
+    if (tgt.closest('input, textarea, select, [contenteditable]')) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!film.hidden) { if (e.key === 'Escape') { e.preventDefault(); closeFilm(); } return; }
+    const k = e.key.toLowerCase();
+    if (k === 'p') { setPresenting(!presenting); return; }
+    if (k === 'f') { openFilm(); return; }
+    if (!presenting) return;
+    if (['arrowright', 'arrowdown', 'pagedown', ' '].includes(k)) {
+      if (k === ' ' && tgt.closest('button, [role="button"], a')) return;
+      e.preventDefault(); next(false);
+    } else if (['arrowleft', 'arrowup', 'pageup'].includes(k)) { e.preventDefault(); prev(); }
+    else if (k === 'home') { e.preventDefault(); scrollToY(0); }
+  });
+
+  // if nobody is presenting, the story types itself when it comes into view
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && !presenting && !storyDone()) typeStory();
+  }), { threshold: 0.5 }).observe($('#story'));
+
   /* ---------------- boot ---------------- */
-  measureMilo();
   buildStops();
   update();
   window.addEventListener('load', () => { buildStops(); update(); });
+  setTimeout(() => { if (presenting && window.scrollY < 40) toast('Click anywhere, or press →, to go to the next part.', 3600); }, 900);
 })();
