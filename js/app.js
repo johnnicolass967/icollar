@@ -539,8 +539,11 @@
     const c = fd.get('color'), size = fd.get('size'), plan = fd.get('plan'), dogs = +fd.get('dogs') || 1;
     $$('#buyPhotos .cp').forEach(img => img.classList.toggle('is-on', img.classList.contains(`cp-${c}`)));
     screenStage.dataset.color = c;
-    // 1st collar €199, 2nd €179, 3rd 50% off. iCollar+ is charged for every dog.
-    const today = 199 + (dogs >= 2 ? 179 : 0) + (dogs >= 3 ? 99.5 : 0);
+    // 1st collar €199, 2nd 20% off, 3rd 50% off. iCollar+ is charged for every dog.
+    const today = 199 + (dogs >= 2 ? 159.2 : 0) + (dogs >= 3 ? 99.5 : 0);
+    const saved = 199 * dogs - today;
+    $('#sumSaveRow').hidden = saved <= 0;
+    $('#sumSave').textContent = euro(saved);
     const planCost = (plan === 'year' ? 59 : 5.99) * dogs;
     $('#buyCaption').textContent = `iCollar · ${COLORS[c]} · ${size}${dogs > 1 ? ` · ${dogs} collars` : ''}`;
     $('#sumToday').textContent = euro(today);

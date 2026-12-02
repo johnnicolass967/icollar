@@ -429,18 +429,27 @@
           <div class="avatars" aria-hidden="true"><span style="--a:#e8b48a">E</span><span style="--a:#9fbf94">J</span><span style="--a:#9db4dc">L</span><span style="--a:#d9a3b6">S</span><span class="plus">+1</span></div>
         </article>
         <article class="tile t-remind" data-reveal>
-          <p class="t-kicker">Reminders</p>
+          <p class="t-kicker">In the iCollar app</p>
           <h3>Never miss a tick check.</h3>
-          <ul class="remind-list">
-            <li><span class="rdot" style="--r:#ff8a3d"></span>Breakfast<time>7:30</time></li>
-            <li><span class="rdot" style="--r:#7f8cff"></span>Tick check<time>Sun</time></li>
-            <li><span class="rdot" style="--r:#5fc35a"></span>Vet visit<time>12 Dec</time></li>
-          </ul>
+          <div class="app-mini">
+            <p class="am-head"><svg aria-hidden="true"><use href="#logo"/></svg>iCollar<span>Reminders</span></p>
+            <ul class="remind-list">
+              <li><span class="rdot" style="--r:#ff8a3d"></span>Breakfast<time>7:30</time></li>
+              <li><span class="rdot" style="--r:#7f8cff"></span>Tick check<time>Sun</time></li>
+              <li><span class="rdot" style="--r:#5fc35a"></span>Vet visit<time>12 Dec</time></li>
+            </ul>
+          </div>
+          <p>The app comes with iCollar+.</p>
         </article>
         <article class="tile t-dock" data-reveal>
-          <p class="t-kicker">Magnetic dock</p>
-          <h3>Snap. Charge. Go.</h3>
-          <div class="dock" aria-hidden="true"><span class="dock-base"></span><span class="dock-module"></span></div>
+          <p class="t-kicker">Wireless charging</p>
+          <h3>Click out. Charge. Click in.</h3>
+          <div class="charge-demo" aria-hidden="true">
+            <span class="cd-strap"><span class="cd-stitch"></span><span class="cd-slot"></span></span>
+            <span class="cd-pad"><span class="cd-pad-ring"></span></span>
+            <span class="cd-module"><span class="cd-screen"><span class="cd-name">MILO</span><span class="cd-batt"><i></i></span></span><span class="cd-bar"></span></span>
+          </div>
+          <p>The screen pops off the collar and charges on its wireless pad.</p>
         </article>
         <article class="tile t-tough" data-reveal data-slide>
           <p class="t-kicker">Waterproof</p>
@@ -452,12 +461,6 @@
           <p class="t-kicker">Heat alert</p>
           <h3>Too hot? You'll know.</h3>
           <p class="heat-num"><svg aria-hidden="true"><use href="#i-temp"/></svg>34°</p>
-        </article>
-        <article class="tile t-network dark" data-reveal>
-          <p class="t-kicker">Finder network</p>
-          <h3>Lost without signal?<br>Still found.</h3>
-          <div class="mesh" aria-hidden="true"><span class="m-dog"></span><span class="m-ph p1"></span><span class="m-ph p2"></span><span class="m-ph p3"></span></div>
-          <p>Nearby iCollar phones help find your dog.</p>
         </article>
       </div>
     </div>
@@ -502,20 +505,21 @@
           <fieldset>
             <legend>Dogs.</legend>
             <div class="opt-row">
-              <label class="opt"><input type="radio" name="dogs" value="1" id="d-1" checked><span class="opt-box"><b>1 dog</b><small>€199</small></span></label>
-              <label class="opt"><input type="radio" name="dogs" value="2" id="d-2"><span class="opt-box"><b>2 dogs</b><small>2nd €179</small></span></label>
-              <label class="opt"><input type="radio" name="dogs" value="3" id="d-3"><span class="opt-box"><b>3 dogs</b><small>3rd 50% off</small></span></label>
+              <label class="opt"><input type="radio" name="dogs" value="1" id="d-1" checked><span class="opt-box"><b>1 dog</b><span class="price-line"><span class="now">€199</span></span></span></label>
+              <label class="opt opt-deal"><input type="radio" name="dogs" value="2" id="d-2"><span class="opt-box"><span class="deal-badge">20% off</span><b>2 dogs</b><small>2nd collar</small><span class="price-line"><s class="was">€199</s><span class="now">€159.20</span></span></span></label>
+              <label class="opt opt-deal opt-best"><input type="radio" name="dogs" value="3" id="d-3"><span class="opt-box"><span class="deal-badge">50% off</span><b>3 dogs</b><small>3rd collar</small><span class="price-line"><s class="was">€199</s><span class="now">€99.50</span></span></span></label>
             </div>
           </fieldset>
           <fieldset>
-            <legend>iCollar+ <span>after 3 months.</span></legend>
+            <legend>iCollar+ <span>after 3 months, per dog.</span></legend>
             <div class="opt-row opt-plans">
-              <label class="opt"><input type="radio" name="plan" value="year" id="p-year" checked><span class="opt-box"><b>Yearly</b><small>€59/year per dog</small></span></label>
-              <label class="opt"><input type="radio" name="plan" value="month" id="p-month"><span class="opt-box"><b>Monthly</b><small>€5.99/month per dog</small></span></label>
+              <label class="opt opt-deal"><input type="radio" name="plan" value="year" id="p-year" checked><span class="opt-box"><span class="deal-badge">Save 18%</span><b>Yearly</b><span class="price-line"><s class="was">€71.88</s><span class="now">€59/year</span></span><small>Just €4.92 a month</small></span></label>
+              <label class="opt"><input type="radio" name="plan" value="month" id="p-month"><span class="opt-box"><b>Monthly</b><span class="price-line"><span class="now">€5.99/month</span></span><small>€71.88 a year</small></span></label>
             </div>
           </fieldset>
           <div class="summary">
             <div class="sum-row"><span>Today</span><strong id="sumToday">€199.00</strong></div>
+            <div class="sum-row save" id="sumSaveRow" hidden><span>You save</span><span id="sumSave">€0.00</span></div>
             <div class="sum-row sub"><span id="sumPlanLabel">From month 4: iCollar+ yearly</span><span id="sumPlan">€59.00/year</span></div>
           </div>
           <button class="btn btn-primary btn-block" id="addBag" type="submit">Add to Bag</button>
@@ -529,17 +533,18 @@
           <p class="cmp-price">€199 once</p>
           <ul>
             <li>Smart ID screen and light bar</li>
-            <li>Flashlight and tap to contact</li>
-            <li>Activity and rest when you're nearby</li>
+            <li>Flashlight</li>
+            <li>Tap to contact</li>
           </ul>
         </div>
         <div class="cmp-col cmp-plus">
           <h3>iCollar+</h3>
-          <p class="cmp-price">€5.99 a month or €59 a year</p>
+          <p class="cmp-price">€59 a year <span class="cmp-save">Save 18%</span> or €5.99 a month</p>
           <ul>
+            <li>The iCollar app</li>
             <li>Live GPS and the Follow-Me Zone</li>
             <li>Instant alerts and Lost Mode</li>
-            <li>Mood alerts and weekly wellbeing</li>
+            <li>Wellbeing, mood alerts and reminders</li>
             <li>Family sharing</li>
           </ul>
         </div>
