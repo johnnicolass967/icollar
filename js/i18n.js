@@ -12,6 +12,7 @@ window.ICOLLAR_I18N = {
     'nav.everyday': 'Ogni giorno',
     'nav.buy': 'Acquista',
     'a.lang': 'Lingua',
+    'a.brand': 'iCollar, torna all’inizio',
 
     /* hero */
     'hero.new': 'Novità',

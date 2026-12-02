@@ -6,7 +6,7 @@
 <title>iCollar</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="iCollar. A timeless look. A closer connection. The smart collar with GPS, Follow-Me zones, a Smart ID display and daily wellbeing insights.">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo-dog.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -54,9 +54,8 @@
 
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a class="brand" href="#hero" aria-label="iCollar, back to top">
-      <svg class="brand-logo" aria-hidden="true"><use href="#logo"/></svg>
-      <span>iCollar</span>
+    <a class="brand" href="#hero" aria-label="iCollar, back to top" data-i18n-attr="aria-label:a.brand">
+      <img class="brand-img" src="assets/logo-full.png" alt="" width="650" height="237">
     </a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#story" data-i18n="nav.overview">Overview</a>
@@ -80,7 +79,7 @@
   <section id="hero" class="hero chapter" data-title="iCollar">
     <div class="hero-copy wrap">
       <p class="eyebrow hero-eyebrow" data-i18n="hero.new">New</p>
-      <h1 class="hero-title"><span class="wordmark">iCollar</span></h1>
+      <h1 class="hero-title"><img class="hero-logo" src="assets/logo-full.png" alt="iCollar" width="650" height="237" fetchpriority="high"></h1>
       <p class="hero-tag" data-i18n="hero.tag">A timeless look. A closer connection.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="#buy" data-i18n="hero.buy">Buy</a>
@@ -157,7 +156,7 @@
           <div class="phone-screen" id="phoneScreen">
             <div class="ph-status" aria-hidden="true"><span>9:41</span><span class="ph-cam"></span><span class="ph-ico"><i></i><i></i><i></i><b></b></span></div>
             <div class="ph-notif" id="notif" role="status" aria-live="polite">
-              <svg class="notif-logo" aria-hidden="true"><use href="#logo"/></svg>
+              <img class="notif-logo" src="assets/logo-dog.png" alt="">
               <div class="notif-body">
                 <p class="notif-app" data-i18n="notif.app">iCOLLAR <span>now</span></p>
                 <p class="notif-title" id="notifTitle">Milo left your zone</p>
@@ -436,7 +435,7 @@
           <p class="t-kicker" data-i18n="tile.rem.k">In the iCollar app</p>
           <h3 data-i18n="tile.rem.h">Never miss a tick check.</h3>
           <div class="app-mini">
-            <p class="am-head"><svg aria-hidden="true"><use href="#logo"/></svg>iCollar<span data-i18n="tile.rem.label">Reminders</span></p>
+            <p class="am-head"><img src="assets/logo-dog.png" alt="">iCollar<span data-i18n="tile.rem.label">Reminders</span></p>
             <ul class="remind-list">
               <li><span class="rdot" style="--r:#ff8a3d"></span><span data-i18n="rem.breakfast">Breakfast</span><time>7:30</time></li>
               <li><span class="rdot" style="--r:#7f8cff"></span><span data-i18n="rem.tick">Tick check</span><time data-i18n="rem.sun">Sun</time></li>

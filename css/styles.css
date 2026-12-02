@@ -1052,3 +1052,15 @@ p { margin: 0; }
   .nav .lang ~ .btn-sm { margin-left: 8px; }
 }
 .app-mini .remind-list li { font-size: 14px; padding: 9px 10px; gap: 8px; }
+
+/* the iCollar logo */
+.brand-img { display: block; height: 34px; width: auto; transition: filter .4s; }
+.nav.on-dark .brand-img { filter: brightness(0) invert(.94); }
+.hero-title { line-height: 0; }
+.hero-logo { display: block; width: clamp(300px, 50vw, 620px); height: auto; margin: 4px auto 6px; }
+.notif-logo { object-fit: contain; background: #efe1d9; padding: 4px; }
+.am-head img { width: 24px; height: 24px; object-fit: contain; }
+@media (max-width: 560px) {
+  .brand-img { height: 30px; }
+  .hero-logo { width: min(88vw, 420px); }
+}
