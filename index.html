@@ -50,7 +50,7 @@
   </defs>
 </svg>
 
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="nav" id="nav">
   <div class="nav-inner">
@@ -59,13 +59,17 @@
       <span>iCollar</span>
     </a>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#story">Overview</a>
-      <a href="#location">Location</a>
-      <a href="#health">Wellbeing</a>
-      <a href="#display">Smart ID</a>
-      <a href="#everyday">Everyday</a>
+      <a href="#story" data-i18n="nav.overview">Overview</a>
+      <a href="#location" data-i18n="nav.location">Location</a>
+      <a href="#health" data-i18n="nav.wellbeing">Wellbeing</a>
+      <a href="#display" data-i18n="nav.smartid">Smart ID</a>
+      <a href="#everyday" data-i18n="nav.everyday">Everyday</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="#buy">Buy</a>
+    <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:a.lang">
+      <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button class="lang-btn" type="button" data-lang="it" aria-pressed="false">IT</button>
+    </div>
+    <a class="btn btn-primary btn-sm" href="#buy" data-i18n="nav.buy">Buy</a>
   </div>
   <div class="nav-progress" aria-hidden="true"><span id="progressBar"></span></div>
 </header>
@@ -75,20 +79,20 @@
   <!-- ============ HERO ============ -->
   <section id="hero" class="hero chapter" data-title="iCollar">
     <div class="hero-copy wrap">
-      <p class="eyebrow hero-eyebrow">New</p>
+      <p class="eyebrow hero-eyebrow" data-i18n="hero.new">New</p>
       <h1 class="hero-title"><span class="wordmark">iCollar</span></h1>
-      <p class="hero-tag">A timeless look. A closer connection.</p>
+      <p class="hero-tag" data-i18n="hero.tag">A timeless look. A closer connection.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#buy">Buy</a>
+        <a class="btn btn-primary" href="#buy" data-i18n="hero.buy">Buy</a>
         <button class="btn btn-ghost" id="playFilm" type="button">
-          <svg class="ico" aria-hidden="true"><use href="#i-play"/></svg> Watch the film
+          <svg class="ico" aria-hidden="true"><use href="#i-play"/></svg> <span data-i18n="hero.film">Watch the film</span>
         </button>
       </div>
-      <p class="hero-price">From €199 with 3 months of iCollar+ included.</p>
+      <p class="hero-price" data-i18n="hero.price">From €199 with 3 months of iCollar+ included.</p>
     </div>
     <div class="hero-stage">
       <div class="hero-photo">
-        <img src="assets/collar-tan.webp" alt="iCollar in Heritage Tan: a stitched tan collar with a soft ivory lining, brass buckle, a small black touchscreen reading MILO, FRIENDLY, and a glowing light bar beside it." width="1536" height="1024" fetchpriority="high">
+        <img data-i18n-attr="alt:a.heroImg" src="assets/collar-tan.webp" alt="iCollar in Heritage Tan: a stitched tan collar with a soft ivory lining, brass buckle, a small black touchscreen reading MILO, FRIENDLY, and a glowing light bar beside it." width="1536" height="1024" fetchpriority="high">
         <span class="glint" aria-hidden="true"></span>
       </div>
     </div>
@@ -97,9 +101,9 @@
   <!-- ============ WHY WE MADE IT (typed on click) ============ -->
   <section id="story" class="story chapter slide" data-title="Why we made it">
     <div class="wrap story-inner">
-      <p class="eyebrow">Why we made it</p>
+      <p class="eyebrow" data-i18n="story.eyebrow">Why we made it</p>
       <p class="story-text" id="storyText" aria-live="polite">Dogs can't tell us where they've wandered. They can't tell us when something feels different. And they can't tell a stranger who to call. So we built a collar that can.</p>
-      <p class="story-hint" id="storyHint" aria-hidden="true">Click to continue</p>
+      <p class="story-hint" id="storyHint" aria-hidden="true" data-i18n="story.hint">Click to continue</p>
     </div>
   </section>
 
@@ -107,34 +111,34 @@
   <section id="purpose" class="purpose chapter slide" data-title="Three questions">
     <div class="wrap">
       <div class="head center" data-reveal>
-        <p class="eyebrow">What it's for</p>
-        <h2>Three questions.<br><span class="muted">One collar that answers them.</span></h2>
+        <p class="eyebrow" data-i18n="purpose.eyebrow">What it's for</p>
+        <h2 data-i18n="purpose.title">Three questions.<br><span class="muted">One collar that answers them.</span></h2>
       </div>
       <div class="purpose-grid">
         <a class="purpose-card" href="#location" data-branch="location" data-reveal>
           <span class="pc-ico pc-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg></span>
-          <h3>Where are they?</h3>
-          <p>Live GPS and a zone that follows you.</p>
-          <span class="more">Location ›</span>
+          <h3 data-i18n="q1.title">Where are they?</h3>
+          <p data-i18n="q1.text">Live GPS and a zone that follows you.</p>
+          <span class="more" data-i18n="q1.more">Location ›</span>
           <span class="pc-done" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
         </a>
         <a class="purpose-card" href="#health" data-branch="health" data-reveal>
           <span class="pc-ico pc-well"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>
-          <h3>Are they okay?</h3>
-          <p>Activity, rest and distance, every day.</p>
-          <span class="more">Wellbeing ›</span>
+          <h3 data-i18n="q2.title">Are they okay?</h3>
+          <p data-i18n="q2.text">Activity, rest and distance, every day.</p>
+          <span class="more" data-i18n="q2.more">Wellbeing ›</span>
           <span class="pc-done" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
         </a>
         <a class="purpose-card" href="#display" data-branch="display" data-reveal>
           <span class="pc-ico pc-id"><svg aria-hidden="true"><use href="#i-id"/></svg></span>
-          <h3>Who do they belong to?</h3>
-          <p>A smart screen and a light that speak for them.</p>
-          <span class="more">Smart ID ›</span>
+          <h3 data-i18n="q3.title">Who do they belong to?</h3>
+          <p data-i18n="q3.text">A smart screen and a light that speak for them.</p>
+          <span class="more" data-i18n="q3.more">Smart ID ›</span>
           <span class="pc-done" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
         </a>
       </div>
       <div class="hub-next" data-reveal>
-        <a class="btn btn-primary" href="#everyday">Next: everyday details →</a>
+        <a class="btn btn-primary" href="#everyday" data-i18n="hub.next">Next: everyday details →</a>
       </div>
     </div>
   </section>
@@ -143,9 +147,9 @@
   <section id="location" class="location chapter branch" data-title="Where are they?">
     <div class="wrap">
       <div class="head" data-reveal>
-        <p class="eyebrow">Where are they?</p>
-        <h2>Know where they wander.</h2>
-        <p class="lead">Live GPS on your phone, and a <strong>Follow-Me Zone</strong> that moves with you on every walk.</p>
+        <p class="eyebrow" data-i18n="loc.eyebrow">Where are they?</p>
+        <h2 data-i18n="loc.title">Know where they wander.</h2>
+        <p class="lead" data-i18n="loc.lead">Live GPS on your phone, and a <strong>Follow-Me Zone</strong> that moves with you on every walk.</p>
       </div>
 
       <div class="loc-grid" data-slide>
@@ -155,10 +159,10 @@
             <div class="ph-notif" id="notif" role="status" aria-live="polite">
               <svg class="notif-logo" aria-hidden="true"><use href="#logo"/></svg>
               <div class="notif-body">
-                <p class="notif-app">iCOLLAR <span>now</span></p>
+                <p class="notif-app" data-i18n="notif.app">iCOLLAR <span>now</span></p>
                 <p class="notif-title" id="notifTitle">Milo left your zone</p>
                 <p class="notif-text" id="notifText">48 m away, heading north.</p>
-                <button class="notif-action" id="cueBtn" type="button" hidden>Send return cue</button>
+                <button class="notif-action" id="cueBtn" type="button" hidden data-i18n="sim.cueBtn">Send return cue</button>
               </div>
             </div>
             <div class="app-head">
@@ -166,7 +170,7 @@
               <span class="status-pill" id="zoneStatus">Inside zone</span>
             </div>
             <div class="map-wrap">
-              <svg class="map" id="map" viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of Meadow Park showing you, Milo and the Follow-Me Zone">
+              <svg class="map" id="map" viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice" role="img" data-i18n-attr="aria-label:a.map" aria-label="Map of Meadow Park showing you, Milo and the Follow-Me Zone">
                 <defs>
                   <clipPath id="dogClip"><circle r="14"/></clipPath>
                   <pattern id="grass" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#e4ecd9"/><circle cx="3" cy="4" r=".9" fill="#d3e0c3"/><circle cx="10" cy="10" r=".9" fill="#d3e0c3"/></pattern>
@@ -189,18 +193,18 @@
                   <circle cx="246" cy="196" r="10"/><circle cx="80" cy="264" r="8"/>
                 </g>
                 <g fill="#a6c48d"><circle cx="41" cy="114" r="7"/><circle cx="267" cy="122" r="8"/><circle cx="40" cy="295" r="6"/></g>
-                <text x="22" y="232" class="map-label">MEADOW PARK</text>
-                <text x="212" y="306" class="map-label map-label-water">POND</text>
+                <text x="22" y="232" class="map-label" data-i18n="map.park">MEADOW PARK</text>
+                <text x="212" y="306" class="map-label map-label-water" data-i18n="map.pond">POND</text>
                 <g id="zone">
                   <circle id="zoneFill" cx="150" cy="320" r="66" class="zone-fill"/>
                   <circle id="zoneRing" cx="150" cy="320" r="66" class="zone-ring"/>
                 </g>
                 <polyline id="trail" points="" class="trail"/>
-                <g id="owner" class="owner" transform="translate(150 320)" tabindex="0" role="button" aria-label="You. Drag, or use the arrow keys, to move. The zone follows you.">
+                <g id="owner" class="owner" transform="translate(150 320)" tabindex="0" role="button" data-i18n-attr="aria-label:a.owner" aria-label="You. Drag, or use the arrow keys, to move. The zone follows you.">
                   <circle r="22" class="owner-halo"/>
                   <circle r="9.5" fill="#fff"/>
                   <circle r="7" fill="#2f7cf6"/>
-                  <text y="-16" class="owner-label">YOU</text>
+                  <text y="-16" class="owner-label" data-i18n="map.you">YOU</text>
                 </g>
                 <g id="dog" class="dog" transform="translate(172 302)">
                   <circle r="30" class="cue-wave w1"/>
@@ -213,30 +217,30 @@
               </svg>
             </div>
             <div class="app-card">
-              <div><strong id="distLabel">14 m</strong><span>from you</span></div>
-              <div><strong id="radiusLabel">30 m</strong><span>zone size</span></div>
-              <div><strong>82%</strong><span>battery</span></div>
+              <div><strong id="distLabel">14 m</strong><span data-i18n="card.fromYou">from you</span></div>
+              <div><strong id="radiusLabel">30 m</strong><span data-i18n="card.zone">zone size</span></div>
+              <div><strong>82%</strong><span data-i18n="card.battery">battery</span></div>
             </div>
           </div>
         </div>
 
         <div class="loc-side">
           <div class="sim-controls">
-            <p class="ctl-label">Try it</p>
+            <p class="ctl-label" data-i18n="sim.try">Try it</p>
             <div class="btn-row">
               <button class="btn btn-primary" id="walkBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg> Play walk</button>
-              <button class="btn btn-quiet" id="resetBtn" type="button">Reset</button>
+              <button class="btn btn-quiet" id="resetBtn" type="button" data-i18n="sim.reset">Reset</button>
             </div>
-            <label class="ctl-label" for="radius">Zone size <output id="radiusOut" for="radius">30 m</output></label>
+            <label class="ctl-label" for="radius"><span data-i18n="sim.zoneSize">Zone size</span> <output id="radiusOut" for="radius">30 m</output></label>
             <input class="range" id="radius" type="range" min="15" max="60" step="1" value="30">
-            <p class="hint">Drag the blue <strong>You</strong> dot. The zone follows.</p>
+            <p class="hint" data-i18n="sim.hint">Drag the blue <strong>You</strong> dot. The zone follows.</p>
           </div>
           <ol class="steps">
-            <li><h3>A zone that walks with you.</h3></li>
-            <li><h3>An alert in seconds.</h3></li>
-            <li><h3>A gentle vibration cue. No shocks.</h3></li>
+            <li><h3 data-i18n="step1">A zone that walks with you.</h3></li>
+            <li><h3 data-i18n="step2">An alert in seconds.</h3></li>
+            <li><h3 data-i18n="step3">A gentle vibration cue. No shocks.</h3></li>
           </ol>
-          <a class="back-hub" href="#purpose">← Back to the three questions</a>
+          <a class="back-hub" href="#purpose" data-i18n="back">← Back to the three questions</a>
         </div>
       </div>
     </div>
@@ -246,9 +250,9 @@
   <section id="health" class="health chapter branch" data-title="Are they okay?">
     <div class="wrap">
       <div class="head center" data-reveal>
-        <p class="eyebrow">Are they okay?</p>
-        <h2>Their week at a glance.</h2>
-        <p class="lead">Tap a day to see how active Milo was.</p>
+        <p class="eyebrow" data-i18n="health.eyebrow">Are they okay?</p>
+        <h2 data-i18n="health.title">Their week at a glance.</h2>
+        <p class="lead" data-i18n="health.lead">Tap a day to see how active Milo was.</p>
       </div>
 
       <div class="health-app" data-slide>
@@ -260,9 +264,9 @@
               <circle class="ring-bg r3" cx="100" cy="100" r="40"/><circle class="ring r3" id="ring3" cx="100" cy="100" r="40"/>
             </svg>
             <ul class="ring-legend" aria-live="polite">
-              <li class="l1"><span>Active</span><strong id="vAct">1 h 14 min</strong></li>
-              <li class="l2"><span>Rest</span><strong id="vRest">14 h</strong></li>
-              <li class="l3"><span>Distance</span><strong id="vDist">3.1 km</strong></li>
+              <li class="l1"><span data-i18n="ring.active">Active</span><strong id="vAct">1 h 14 min</strong></li>
+              <li class="l2"><span data-i18n="ring.rest">Rest</span><strong id="vRest">14 h</strong></li>
+              <li class="l3"><span data-i18n="ring.dist">Distance</span><strong id="vDist">3.1 km</strong></li>
             </ul>
           </div>
 
@@ -270,19 +274,19 @@
             <div class="card-head">
               <p id="dayTitle">Sunday</p>
               <div class="day-arrows">
-                <button class="day-btn" id="dayPrev" type="button" aria-label="Previous day">‹</button>
-                <button class="day-btn" id="dayNext" type="button" aria-label="Next day">›</button>
+                <button class="day-btn" id="dayPrev" type="button" data-i18n-attr="aria-label:a.dayPrev" aria-label="Previous day">‹</button>
+                <button class="day-btn" id="dayNext" type="button" data-i18n-attr="aria-label:a.dayNext" aria-label="Next day">›</button>
               </div>
             </div>
-            <div class="bars" id="bars" role="group" aria-label="Active minutes each day. Choose a day.">
-              <span class="base" aria-hidden="true"><em>goal 90 min</em></span>
+            <div class="bars" id="bars" role="group" data-i18n-attr="aria-label:a.bars" aria-label="Active minutes each day. Choose a day.">
+              <span class="base" aria-hidden="true"><em data-i18n="chart.goal">goal 90 min</em></span>
             </div>
             <div class="days" id="days" aria-hidden="true"></div>
             <p class="day-note"><svg aria-hidden="true"><use href="#i-spark"/></svg><span id="dayNote">A quiet rest day after Saturday's hike.</span></p>
           </div>
         </div>
       </div>
-      <div class="back-row"><a class="back-hub" href="#purpose">← Back to the three questions</a></div>
+      <div class="back-row"><a class="back-hub" href="#purpose" data-i18n="back">← Back to the three questions</a></div>
     </div>
   </section>
 
@@ -290,14 +294,14 @@
   <section id="display" class="display chapter dark branch" data-title="Who do they belong to?">
     <div class="wrap">
       <div class="head center" data-reveal>
-        <p class="eyebrow eyebrow-glow">Who do they belong to?</p>
-        <h2>A screen that speaks<br>for your dog.</h2>
-        <p class="lead">Their name, a message for strangers, and a light anyone can see.</p>
+        <p class="eyebrow eyebrow-glow" data-i18n="disp.eyebrow">Who do they belong to?</p>
+        <h2 data-i18n="disp.title">A screen that speaks<br>for your dog.</h2>
+        <p class="lead" data-i18n="disp.lead">Their name, a message for strangers, and a light anyone can see.</p>
       </div>
 
       <div class="display-grid" data-slide>
         <div class="screen-stage" id="screenStage">
-          <div class="strap" aria-hidden="true"><span class="stitch"></span><span class="stitch b"></span><span class="nfc-mark"><svg><use href="#i-nfc"/></svg>Tap phone</span></div>
+          <div class="strap" aria-hidden="true"><span class="stitch"></span><span class="stitch b"></span><span class="nfc-mark"><svg><use href="#i-nfc"/></svg><span data-i18n="disp.tapHere">Tap phone</span></span></div>
           <div class="module light-on" id="module" data-glow="green">
             <div class="device" id="device">
               <div class="screen" id="screen" data-view="home" data-msg="friendly" aria-live="polite">
@@ -308,24 +312,24 @@
                 <div class="scr-view v-home">
                   <p class="scr-name" id="scrName">MILO</p>
                   <p class="scr-pill" id="scrPill">Friendly</p>
-                  <p class="scr-lost-sub">Tap your phone here to reach my owner</p>
+                  <p class="scr-lost-sub" data-i18n="scr.lostSub">Tap your phone here to reach my owner</p>
                   <div class="scr-actions">
-                    <button class="scr-btn" id="scrNfc" type="button" aria-label="Show what a finder's phone sees"><svg aria-hidden="true"><use href="#i-nfc"/></svg></button>
-                    <button class="scr-btn" id="scrInfo" type="button" aria-label="Show Dog ID"><svg aria-hidden="true"><use href="#i-info"/></svg></button>
+                    <button class="scr-btn" id="scrNfc" type="button" data-i18n-attr="aria-label:a.scrNfc" aria-label="Show what a finder's phone sees"><svg aria-hidden="true"><use href="#i-nfc"/></svg></button>
+                    <button class="scr-btn" id="scrInfo" type="button" data-i18n-attr="aria-label:a.scrInfo" aria-label="Show Dog ID"><svg aria-hidden="true"><use href="#i-info"/></svg></button>
                   </div>
                 </div>
                 <div class="scr-view v-nfc">
                   <span class="nfc-waves" aria-hidden="true"><i></i><i></i><svg><use href="#i-nfc"/></svg></span>
-                  <p class="call-title">Hold your phone here</p>
+                  <p class="call-title" data-i18n="scr.holdPhone">Hold your phone here</p>
                 </div>
                 <div class="scr-view v-id">
                   <p class="id-name" id="idName">Milo</p>
                   <dl class="id-list">
-                    <div><dt>Breed</dt><dd>Border Collie</dd></div>
-                    <div><dt>Microchip</dt><dd>Yes</dd></div>
-                    <div><dt>Note</dt><dd>No treats, please</dd></div>
+                    <div><dt data-i18n="id.breed">Breed</dt><dd>Border Collie</dd></div>
+                    <div><dt data-i18n="id.chip">Microchip</dt><dd data-i18n="id.yes">Yes</dd></div>
+                    <div><dt data-i18n="id.note">Note</dt><dd data-i18n="id.noteText">No treats, please</dd></div>
                   </dl>
-                  <button class="scr-end" id="scrBack" type="button">Back</button>
+                  <button class="scr-end" id="scrBack" type="button" data-i18n="id.back">Back</button>
                 </div>
                 <div class="scr-view v-off"></div>
               </div>
@@ -333,54 +337,54 @@
             <span class="lightbar" aria-hidden="true"><span class="light-glow"></span><span class="flare"></span></span>
           </div>
           <div class="finder" id="finder" aria-live="polite">
-            <p class="finder-app"><svg aria-hidden="true"><use href="#i-nfc"/></svg> Tapped an iCollar</p>
+            <p class="finder-app"><svg aria-hidden="true"><use href="#i-nfc"/></svg> <span data-i18n="finder.app">Tapped an iCollar</span></p>
             <img class="finder-photo" src="assets/milo.jpg" alt="" width="1122" height="1402">
             <p class="finder-title" id="finderTitle">You found Milo!</p>
             <p class="finder-text" id="finderText">His owner can now see where you are.</p>
             <button class="finder-btn" id="finderCall" type="button">Call Milo's owner</button>
-            <button class="finder-btn ghost" id="finderClose" type="button">Done</button>
+            <button class="finder-btn ghost" id="finderClose" type="button" data-i18n="finder.done">Done</button>
           </div>
         </div>
 
         <div class="screen-controls">
           <div class="ctl">
-            <label class="ctl-label" for="nameInput">Name</label>
+            <label class="ctl-label" for="nameInput" data-i18n="ctl.name">Name</label>
             <input class="text-input" id="nameInput" type="text" maxlength="10" value="Milo" autocomplete="off" spellcheck="false">
           </div>
           <div class="ctl">
-            <p class="ctl-label" id="msgLabel">Message and light</p>
+            <p class="ctl-label" id="msgLabel" data-i18n="ctl.msg">Message and light</p>
             <div class="chips" role="radiogroup" aria-labelledby="msgLabel">
-              <button class="chip" type="button" role="radio" aria-checked="true" data-msg="friendly" style="--c:#5fc35a">Friendly</button>
-              <button class="chip" type="button" role="radio" aria-checked="false" data-msg="training" style="--c:#3d8bff">In training</button>
-              <button class="chip" type="button" role="radio" aria-checked="false" data-msg="space" style="--c:#ffc21a">Needs space</button>
-              <button class="chip" type="button" role="radio" aria-checked="false" data-msg="noapproach" style="--c:#ff3b30">Do not approach</button>
+              <button class="chip" type="button" role="radio" aria-checked="true" data-msg="friendly" style="--c:#5fc35a" data-i18n="chip.friendly">Friendly</button>
+              <button class="chip" type="button" role="radio" aria-checked="false" data-msg="training" style="--c:#3d8bff" data-i18n="chip.training">In training</button>
+              <button class="chip" type="button" role="radio" aria-checked="false" data-msg="space" style="--c:#ffc21a" data-i18n="chip.space">Needs space</button>
+              <button class="chip" type="button" role="radio" aria-checked="false" data-msg="noapproach" style="--c:#ff3b30" data-i18n="chip.noapproach">Do not approach</button>
             </div>
           </div>
           <div class="ctl toggles">
-            <button class="toggle toggle-flash" id="flashToggle" type="button" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Flashlight</button>
-            <button class="toggle" id="lostToggle" type="button" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Lost Mode</button>
-            <button class="toggle" id="lightToggle" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"></span>Light bar</button>
-            <button class="toggle" id="battToggle" type="button" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Empty battery</button>
+            <button class="toggle toggle-flash" id="flashToggle" type="button" aria-pressed="false"><span class="sw" aria-hidden="true"></span><span data-i18n="tg.flash">Flashlight</span></button>
+            <button class="toggle" id="lostToggle" type="button" aria-pressed="false"><span class="sw" aria-hidden="true"></span><span data-i18n="tg.lost">Lost Mode</span></button>
+            <button class="toggle" id="lightToggle" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"></span><span data-i18n="tg.light">Light bar</span></button>
+            <button class="toggle" id="battToggle" type="button" aria-pressed="false"><span class="sw" aria-hidden="true"></span><span data-i18n="tg.batt">Empty battery</span></button>
           </div>
-          <button class="btn btn-outline-dark" id="tapBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-nfc"/></svg> Tap a finder's phone</button>
-          <p class="hint">Works even with an empty battery.</p>
+          <button class="btn btn-outline-dark" id="tapBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-nfc"/></svg> <span data-i18n="tap.btn">Tap a finder's phone</span></button>
+          <p class="hint" data-i18n="tap.hint">Works even with an empty battery.</p>
         </div>
       </div>
 
       <div class="mood-panel" data-slide>
         <div class="mood-copy">
-          <p class="eyebrow">Automatic mood light</p>
-          <h3 class="mood-title">It can tell when they're tense.</h3>
-          <p>iCollar can't measure adrenaline, but it can measure what adrenaline does: a racing heart. If Milo's heart races while he's standing still, the light bar turns red so people keep their distance.</p>
+          <p class="eyebrow" data-i18n="mood.eyebrow">Automatic mood light</p>
+          <h3 class="mood-title" data-i18n="mood.title">It can tell when they're tense.</h3>
+          <p data-i18n="mood.text">iCollar can't measure adrenaline, but it can measure what adrenaline does: a racing heart. If Milo's heart races while he's standing still, the light bar turns red so people keep their distance.</p>
           <div class="btn-row">
-            <button class="btn btn-sm btn-light" id="moodPlay" type="button">Play fetch</button>
-            <button class="btn btn-sm btn-alert" id="moodTense" type="button">Another dog appears</button>
-            <button class="btn btn-sm btn-light" id="moodCalm" type="button">Calm down</button>
+            <button class="btn btn-sm btn-light" id="moodPlay" type="button" data-i18n="mood.play">Play fetch</button>
+            <button class="btn btn-sm btn-alert" id="moodTense" type="button" data-i18n="mood.tense">Another dog appears</button>
+            <button class="btn btn-sm btn-light" id="moodCalm" type="button" data-i18n="mood.calm">Calm down</button>
           </div>
         </div>
         <div class="hr-card" id="hrCard" data-state="calm">
           <div class="hr-top">
-            <p class="hr-label"><svg aria-hidden="true"><use href="#i-heart"/></svg> Heart rate</p>
+            <p class="hr-label"><svg aria-hidden="true"><use href="#i-heart"/></svg> <span data-i18n="hr.label">Heart rate</span></p>
             <p class="hr-bpm"><strong id="bpm">86</strong> bpm</p>
           </div>
           <svg class="hr-graph" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
@@ -388,14 +392,14 @@
             <polyline id="hrLine" points=""/>
           </svg>
           <div class="hr-stats">
-            <div><span>Movement</span><b id="hrMove">Resting</b></div>
-            <div><span>Mood</span><b id="hrMood">Calm</b></div>
-            <div><span>Light bar</span><b id="hrLight"><i class="hr-dot"></i><em>Green</em></b></div>
+            <div><span data-i18n="hr.move">Movement</span><b id="hrMove">Resting</b></div>
+            <div><span data-i18n="hr.mood">Mood</span><b id="hrMood">Calm</b></div>
+            <div><span data-i18n="hr.light">Light bar</span><b id="hrLight"><i class="hr-dot"></i><em>Green</em></b></div>
           </div>
           <p class="hr-alert" id="hrAlert" role="status">Milo seems tense. The light bar turned red.</p>
         </div>
       </div>
-      <div class="back-row"><a class="back-hub back-hub-dark" href="#purpose">← Back to the three questions</a></div>
+      <div class="back-row"><a class="back-hub back-hub-dark" href="#purpose" data-i18n="back">← Back to the three questions</a></div>
     </div>
   </section>
 
@@ -403,63 +407,63 @@
   <section id="everyday" class="everyday chapter" data-title="Everyday details">
     <div class="wrap">
       <div class="head" data-reveal>
-        <p class="eyebrow">Everyday</p>
-        <h2>Small details.<br><span class="muted">Everyday reassurance.</span></h2>
+        <p class="eyebrow" data-i18n="every.eyebrow">Everyday</p>
+        <h2 data-i18n="every.title">Small details.<br><span class="muted">Everyday reassurance.</span></h2>
       </div>
       <div class="bento" data-slide>
         <article class="tile t-battery" data-reveal>
-          <p class="t-kicker">Battery</p>
-          <p class="t-big">Up to <span class="num">7</span> days</p>
+          <p class="t-kicker" data-i18n="tile.batt.k">Battery</p>
+          <p class="t-big" data-i18n="tile.batt.big">Up to <span class="num">7</span> days</p>
           <div class="batt-big" aria-hidden="true"><i></i></div>
-          <p>With an always-on, low-power screen.</p>
+          <p data-i18n="tile.batt.p">With an always-on, low-power screen.</p>
         </article>
         <article class="tile t-nfc dark" data-reveal>
-          <p class="t-kicker">Tap to contact</p>
-          <h3>Works with a flat battery.</h3>
+          <p class="t-kicker" data-i18n="tile.nfc.k">Tap to contact</p>
+          <h3 data-i18n="tile.nfc.h">Works with a flat battery.</h3>
           <div class="nfc-demo" aria-hidden="true"><span class="nd-tag"></span><span class="nd-waves"><i></i><i></i><i></i></span><span class="nd-phone"></span></div>
         </article>
         <article class="tile t-cue" data-reveal>
-          <p class="t-kicker">Gentle by design</p>
-          <h3>No shocks.<br>Ever.</h3>
+          <p class="t-kicker" data-i18n="tile.cue.k">Gentle by design</p>
+          <h3 data-i18n="tile.cue.h">No shocks.<br>Ever.</h3>
           <div class="vibe" aria-hidden="true"><i></i><i></i><i></i></div>
         </article>
         <article class="tile t-share" data-reveal>
-          <p class="t-kicker">Family sharing</p>
-          <h3>Share the care.</h3>
+          <p class="t-kicker" data-i18n="tile.share.k">Family sharing</p>
+          <h3 data-i18n="tile.share.h">Share the care.</h3>
           <div class="avatars" aria-hidden="true"><span style="--a:#e8b48a">E</span><span style="--a:#9fbf94">J</span><span style="--a:#9db4dc">L</span><span style="--a:#d9a3b6">S</span><span class="plus">+1</span></div>
         </article>
         <article class="tile t-remind" data-reveal>
-          <p class="t-kicker">In the iCollar app</p>
-          <h3>Never miss a tick check.</h3>
+          <p class="t-kicker" data-i18n="tile.rem.k">In the iCollar app</p>
+          <h3 data-i18n="tile.rem.h">Never miss a tick check.</h3>
           <div class="app-mini">
-            <p class="am-head"><svg aria-hidden="true"><use href="#logo"/></svg>iCollar<span>Reminders</span></p>
+            <p class="am-head"><svg aria-hidden="true"><use href="#logo"/></svg>iCollar<span data-i18n="tile.rem.label">Reminders</span></p>
             <ul class="remind-list">
-              <li><span class="rdot" style="--r:#ff8a3d"></span>Breakfast<time>7:30</time></li>
-              <li><span class="rdot" style="--r:#7f8cff"></span>Tick check<time>Sun</time></li>
-              <li><span class="rdot" style="--r:#5fc35a"></span>Vet visit<time>12 Dec</time></li>
+              <li><span class="rdot" style="--r:#ff8a3d"></span><span data-i18n="rem.breakfast">Breakfast</span><time>7:30</time></li>
+              <li><span class="rdot" style="--r:#7f8cff"></span><span data-i18n="rem.tick">Tick check</span><time data-i18n="rem.sun">Sun</time></li>
+              <li><span class="rdot" style="--r:#5fc35a"></span><span data-i18n="rem.vet">Vet visit</span><time data-i18n="rem.dec">12 Dec</time></li>
             </ul>
           </div>
-          <p>The app comes with iCollar+.</p>
+          <p data-i18n="tile.rem.p">The app comes with iCollar+.</p>
         </article>
         <article class="tile t-dock" data-reveal>
-          <p class="t-kicker">Wireless charging</p>
-          <h3>Click out. Charge. Click in.</h3>
+          <p class="t-kicker" data-i18n="tile.dock.k">Wireless charging</p>
+          <h3 data-i18n="tile.dock.h">Click out. Charge. Click in.</h3>
           <div class="charge-demo" aria-hidden="true">
             <span class="cd-strap"><span class="cd-stitch"></span><span class="cd-slot"></span></span>
             <span class="cd-pad"><span class="cd-pad-ring"></span></span>
             <span class="cd-module"><span class="cd-screen"><span class="cd-name">MILO</span><span class="cd-batt"><i></i></span></span><span class="cd-bar"></span></span>
           </div>
-          <p>The screen pops off the collar and charges on its wireless pad.</p>
+          <p data-i18n="tile.dock.p">The screen pops off the collar and charges on its wireless pad.</p>
         </article>
         <article class="tile t-tough" data-reveal data-slide>
-          <p class="t-kicker">Waterproof</p>
-          <h3>Built for mud and rivers.</h3>
+          <p class="t-kicker" data-i18n="tile.tough.k">Waterproof</p>
+          <h3 data-i18n="tile.tough.h">Built for mud and rivers.</h3>
           <div class="drops" aria-hidden="true"><i></i><i></i><i></i></div>
-          <p>Swim-proof, with toughened glass.</p>
+          <p data-i18n="tile.tough.p">Swim-proof, with toughened glass.</p>
         </article>
         <article class="tile t-heat" data-reveal>
-          <p class="t-kicker">Heat alert</p>
-          <h3>Too hot? You'll know.</h3>
+          <p class="t-kicker" data-i18n="tile.heat.k">Heat alert</p>
+          <h3 data-i18n="tile.heat.h">Too hot? You'll know.</h3>
           <p class="heat-num"><svg aria-hidden="true"><use href="#i-temp"/></svg>34°</p>
         </article>
       </div>
@@ -470,32 +474,32 @@
   <section id="buy" class="buy chapter" data-title="Buy">
     <div class="wrap">
       <div class="head center" data-reveal>
-        <p class="eyebrow">Buy</p>
-        <h2>Which iCollar is yours?</h2>
-        <p class="lead">€199. Includes 3 months of iCollar+.</p>
+        <p class="eyebrow" data-i18n="buy.eyebrow">Buy</p>
+        <h2 data-i18n="buy.title">Which iCollar is yours?</h2>
+        <p class="lead" data-i18n="buy.lead">€199. Includes 3 months of iCollar+.</p>
       </div>
 
       <div class="buy-grid" data-slide>
         <div class="buy-visual">
           <div class="buy-photos" id="buyPhotos" data-color="tan">
-            <img class="cp cp-tan is-on" src="assets/collar-tan.webp" alt="iCollar in Heritage Tan." width="1536" height="1024">
-            <img class="cp cp-espresso" src="assets/collar-espresso.webp" alt="iCollar in Espresso." width="1536" height="1024">
-            <img class="cp cp-sage" src="assets/collar-sage.webp" alt="iCollar in Sage." width="1536" height="1024">
+            <img class="cp cp-tan is-on" src="assets/collar-tan.webp" data-i18n-attr="alt:a.buyTan" alt="iCollar in Heritage Tan." width="1536" height="1024">
+            <img class="cp cp-espresso" src="assets/collar-espresso.webp" data-i18n-attr="alt:a.buyEsp" alt="iCollar in Espresso." width="1536" height="1024">
+            <img class="cp cp-sage" src="assets/collar-sage.webp" data-i18n-attr="alt:a.buySage" alt="iCollar in Sage." width="1536" height="1024">
           </div>
           <p class="buy-caption" id="buyCaption">iCollar · Heritage Tan · M</p>
         </div>
 
         <form class="buy-panel" id="buyForm">
           <fieldset>
-            <legend>Colour.</legend>
+            <legend data-i18n="leg.colour">Colour.</legend>
             <div class="opt-row opt-colors">
-              <label class="opt"><input type="radio" name="color" value="tan" id="c-tan" checked><span class="opt-box"><i class="dotc" style="--sw:#b3713f"></i>Heritage Tan</span></label>
-              <label class="opt"><input type="radio" name="color" value="espresso" id="c-esp"><span class="opt-box"><i class="dotc" style="--sw:#4a2c1f"></i>Espresso</span></label>
-              <label class="opt"><input type="radio" name="color" value="sage" id="c-sage"><span class="opt-box"><i class="dotc" style="--sw:#8aa684"></i>Sage</span></label>
+              <label class="opt"><input type="radio" name="color" value="tan" id="c-tan" checked><span class="opt-box"><i class="dotc" style="--sw:#b3713f"></i><span data-i18n="col.tan">Heritage Tan</span></span></label>
+              <label class="opt"><input type="radio" name="color" value="espresso" id="c-esp"><span class="opt-box"><i class="dotc" style="--sw:#4a2c1f"></i><span data-i18n="col.espresso">Espresso</span></span></label>
+              <label class="opt"><input type="radio" name="color" value="sage" id="c-sage"><span class="opt-box"><i class="dotc" style="--sw:#8aa684"></i><span data-i18n="col.sage">Sage</span></span></label>
             </div>
           </fieldset>
           <fieldset>
-            <legend>Size.</legend>
+            <legend data-i18n="leg.size">Size.</legend>
             <div class="opt-row">
               <label class="opt"><input type="radio" name="size" value="S" id="s-s"><span class="opt-box"><b>S</b><small>28–36 cm</small></span></label>
               <label class="opt"><input type="radio" name="size" value="M" id="s-m" checked><span class="opt-box"><b>M</b><small>36–46 cm</small></span></label>
@@ -503,23 +507,23 @@
             </div>
           </fieldset>
           <fieldset>
-            <legend>Dogs.</legend>
+            <legend data-i18n="leg.dogs">Dogs.</legend>
             <div class="opt-row">
-              <label class="opt"><input type="radio" name="dogs" value="1" id="d-1" checked><span class="opt-box"><b>1 dog</b><span class="price-line"><span class="now">€199</span></span></span></label>
-              <label class="opt opt-deal"><input type="radio" name="dogs" value="2" id="d-2"><span class="opt-box"><span class="deal-badge">20% off</span><b>2 dogs</b><small>2nd collar</small><span class="price-line"><s class="was">€199</s><span class="now">€159.20</span></span></span></label>
-              <label class="opt opt-deal opt-best"><input type="radio" name="dogs" value="3" id="d-3"><span class="opt-box"><span class="deal-badge">50% off</span><b>3 dogs</b><small>3rd collar</small><span class="price-line"><s class="was">€199</s><span class="now">€99.50</span></span></span></label>
+              <label class="opt"><input type="radio" name="dogs" value="1" id="d-1" checked><span class="opt-box"><b data-i18n="dog.1">1 dog</b><span class="price-line"><span class="now" data-i18n="price.199">€199</span></span></span></label>
+              <label class="opt opt-deal"><input type="radio" name="dogs" value="2" id="d-2"><span class="opt-box"><span class="deal-badge" data-i18n="badge.20">20% off</span><b data-i18n="dog.2">2 dogs</b><small data-i18n="dog.2nd">2nd collar</small><span class="price-line"><s class="was" data-i18n="price.199">€199</s><span class="now" data-i18n="price.159">€159.20</span></span></span></label>
+              <label class="opt opt-deal opt-best"><input type="radio" name="dogs" value="3" id="d-3"><span class="opt-box"><span class="deal-badge" data-i18n="badge.50">50% off</span><b data-i18n="dog.3">3 dogs</b><small data-i18n="dog.3rd">3rd collar</small><span class="price-line"><s class="was" data-i18n="price.199">€199</s><span class="now" data-i18n="price.99">€99.50</span></span></span></label>
             </div>
           </fieldset>
           <fieldset>
-            <legend>iCollar+ <span>after 3 months, per dog.</span></legend>
+            <legend data-i18n="leg.plan">iCollar+ <span>after 3 months, per dog.</span></legend>
             <div class="opt-row opt-plans">
-              <label class="opt opt-deal"><input type="radio" name="plan" value="year" id="p-year" checked><span class="opt-box"><span class="deal-badge">Save 18%</span><b>Yearly</b><span class="price-line"><s class="was">€71.88</s><span class="now">€59/year</span></span><small>Just €4.92 a month</small></span></label>
-              <label class="opt"><input type="radio" name="plan" value="month" id="p-month"><span class="opt-box"><b>Monthly</b><span class="price-line"><span class="now">€5.99/month</span></span><small>€71.88 a year</small></span></label>
+              <label class="opt opt-deal"><input type="radio" name="plan" value="year" id="p-year" checked><span class="opt-box"><span class="deal-badge" data-i18n="badge.save18">Save 18%</span><b data-i18n="plan.year">Yearly</b><span class="price-line"><s class="was" data-i18n="plan.yearWas">€71.88</s><span class="now" data-i18n="plan.yearNow">€59/year</span></span><small data-i18n="plan.yearMonthly">Just €4.92 a month</small></span></label>
+              <label class="opt"><input type="radio" name="plan" value="month" id="p-month"><span class="opt-box"><b data-i18n="plan.month">Monthly</b><span class="price-line"><span class="now" data-i18n="plan.monthNow">€5.99/month</span></span><small data-i18n="plan.monthYearly">€71.88 a year</small></span></label>
             </div>
           </fieldset>
           <div class="summary">
-            <div class="sum-row"><span>Today</span><strong id="sumToday">€199.00</strong></div>
-            <div class="sum-row save" id="sumSaveRow" hidden><span>You save</span><span id="sumSave">€0.00</span></div>
+            <div class="sum-row"><span data-i18n="sum.today">Today</span><strong id="sumToday">€199.00</strong></div>
+            <div class="sum-row save" id="sumSaveRow" hidden><span data-i18n="sum.save">You save</span><span id="sumSave">€0.00</span></div>
             <div class="sum-row sub"><span id="sumPlanLabel">From month 4: iCollar+ yearly</span><span id="sumPlan">€59.00/year</span></div>
           </div>
           <button class="btn btn-primary btn-block" id="addBag" type="submit">Add to Bag</button>
@@ -530,22 +534,22 @@
       <div class="compare" data-slide>
         <div class="cmp-col">
           <h3>iCollar</h3>
-          <p class="cmp-price">€199 once</p>
+          <p class="cmp-price" data-i18n="cmp.once">€199 once</p>
           <ul>
-            <li>Smart ID screen and light bar</li>
-            <li>Flashlight</li>
-            <li>Tap to contact</li>
+            <li data-i18n="cmp.f1">Smart ID screen and light bar</li>
+            <li data-i18n="cmp.f2">Flashlight</li>
+            <li data-i18n="cmp.f3">Tap to contact</li>
           </ul>
         </div>
         <div class="cmp-col cmp-plus">
           <h3>iCollar+</h3>
-          <p class="cmp-price">€59 a year <span class="cmp-save">Save 18%</span> or €5.99 a month</p>
+          <p class="cmp-price" data-i18n="cmp.plusPrice">€59 a year <span class="cmp-save">Save 18%</span> or €5.99 a month</p>
           <ul>
-            <li>The iCollar app</li>
-            <li>Live GPS and the Follow-Me Zone</li>
-            <li>Instant alerts and Lost Mode</li>
-            <li>Wellbeing, mood alerts and reminders</li>
-            <li>Family sharing</li>
+            <li data-i18n="cmp.p1">The iCollar app</li>
+            <li data-i18n="cmp.p2">Live GPS and the Follow-Me Zone</li>
+            <li data-i18n="cmp.p3">Instant alerts and Lost Mode</li>
+            <li data-i18n="cmp.p4">Wellbeing, mood alerts and reminders</li>
+            <li data-i18n="cmp.p5">Family sharing</li>
           </ul>
         </div>
       </div>
@@ -554,29 +558,30 @@
 </main>
 
 <!-- ============ FILM (plays muted) ============ -->
-<div class="film" id="film" role="dialog" aria-modal="true" aria-label="iCollar film" hidden>
+<div class="film" id="film" role="dialog" aria-modal="true" data-i18n-attr="aria-label:a.film" aria-label="iCollar film" hidden>
   <video class="film-video" id="filmVideo" src="assets/icollar-film.mp4" poster="assets/family-dusk.webp" muted playsinline preload="none"></video>
   <div class="film-ui">
     <div class="film-progress" aria-hidden="true"><span id="filmBar"></span></div>
-    <button class="film-btn" id="filmReplay" type="button">Replay</button>
-    <button class="film-btn" id="filmClose" type="button" aria-label="Close film">Close ✕</button>
+    <button class="film-btn" id="filmReplay" type="button" data-i18n="film.replay">Replay</button>
+    <button class="film-btn" id="filmClose" type="button" data-i18n-attr="aria-label:a.filmClose" aria-label="Close film" data-i18n="film.close">Close ✕</button>
   </div>
 </div>
 
 <!-- ============ PRESENTER ============ -->
 <div class="presenter on" id="presenter" aria-live="polite">
   <div class="pres-bar" id="presBar">
-    <button class="pres-nav" id="presPrev" type="button" aria-label="Previous">‹</button>
+    <button class="pres-nav" id="presPrev" type="button" data-i18n-attr="aria-label:a.presPrev" aria-label="Previous">‹</button>
     <span class="pres-title" id="presTitle">iCollar</span>
-    <button class="pres-nav" id="presNext" type="button" aria-label="Next">›</button>
+    <button class="pres-nav" id="presNext" type="button" data-i18n-attr="aria-label:a.presNext" aria-label="Next">›</button>
   </div>
-  <button class="pres-toggle" id="presToggle" type="button" aria-pressed="true" title="Click-to-advance presenting (P)">
+  <button class="pres-toggle" id="presToggle" type="button" aria-pressed="true" data-i18n-attr="title:a.presToggle" title="Click-to-advance presenting (P)">
     <span class="pt-dot" aria-hidden="true"></span><span class="pt-label">Presenting</span>
   </button>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

@@ -1039,3 +1039,16 @@ p { margin: 0; }
 .purpose .purpose-card { padding: 28px 26px 24px; }
 .purpose .pc-ico { margin-bottom: 2px; }
 .loc-side .back-hub { justify-self: start; }
+
+/* language switch */
+.lang { display: inline-flex; gap: 2px; padding: 3px; border-radius: 99px; background: rgba(29, 27, 26, .07); }
+.lang-btn { border: 0; cursor: pointer; padding: 5px 9px; border-radius: 99px; background: transparent; color: inherit; font: 650 12px/1 var(--font-text); letter-spacing: .04em; opacity: .65; transition: background .25s, color .25s, opacity .25s; }
+.lang-btn:hover { opacity: 1; }
+.lang-btn[aria-pressed="true"] { background: var(--ink); color: #fff; opacity: 1; }
+.nav.on-dark .lang { background: rgba(255, 255, 255, .12); }
+.nav.on-dark .lang-btn[aria-pressed="true"] { background: #fff; color: #111; }
+@media (max-width: 860px) {
+  .nav .lang { margin-left: auto; }
+  .nav .lang ~ .btn-sm { margin-left: 8px; }
+}
+.app-mini .remind-list li { font-size: 14px; padding: 9px 10px; gap: 8px; }

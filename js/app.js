@@ -4,10 +4,49 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const lerp = (a, b, t) => a + (b - a) * t;
   const easeIO = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js');
+
+  /* ---------------- language ---------------- */
+  const I18N = window.ICOLLAR_I18N || { it: {}, js: { en: {}, it: {} } };
+  let lang = 'en';
+  const langHooks = [];
+  function t(key, vars) {
+    let s = (I18N.js[lang] && I18N.js[lang][key]) ?? I18N.js.en[key] ?? key;
+    if (vars && typeof s === 'string') s = s.replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ''));
+    return s;
+  }
+  const dec = v => { const s = Number.isInteger(v) ? String(v) : v.toFixed(1); return lang === 'it' ? s.replace('.', ',') : s; };
+  const euro = v => (lang === 'it' ? `${v.toFixed(2).replace('.', ',')} €` : `€${v.toFixed(2)}`);
+  const enHTML = new Map(), enAttr = new Map();
+  function applyStatic() {
+    $$('[data-i18n]').forEach(el => {
+      if (!enHTML.has(el)) enHTML.set(el, el.innerHTML);
+      const it = I18N.it[el.dataset.i18n];
+      el.innerHTML = lang === 'it' && it != null ? it : enHTML.get(el);
+    });
+    $$('[data-i18n-attr]').forEach(el => {
+      if (!enAttr.has(el)) enAttr.set(el, {});
+      const store = enAttr.get(el);
+      el.dataset.i18nAttr.split(';').forEach(pair => {
+        const [attr, key] = pair.split(':').map(x => x.trim());
+        if (!(attr in store)) store[attr] = el.getAttribute(attr);
+        const it = I18N.it[key];
+        el.setAttribute(attr, lang === 'it' && it != null ? it : store[attr]);
+      });
+    });
+  }
+  function setLang(next, announce) {
+    lang = next === 'it' ? 'it' : 'en';
+    document.documentElement.lang = lang;
+    applyStatic();
+    $$('.lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    try { localStorage.setItem('icollar-lang', lang); } catch (_) { /* storage may be blocked */ }
+    langHooks.forEach(fn => fn());
+    if (announce) toast(t('lang.toast'), 1600);
+  }
+  $$('.lang-btn').forEach(b => b.addEventListener('click', () => { if (b.dataset.lang !== lang) setLang(b.dataset.lang, true); }));
 
   /* ---------------- toast ---------------- */
   const toastEl = $('#toast');
@@ -32,9 +71,9 @@
     const d = clamp(Math.abs(dist) * 0.5, 380, duration);
     pendingY = y;
     const step = now => {
-      const t = clamp((now - t0) / d, 0, 1);
-      window.scrollTo(0, start + dist * easeIO(t));
-      if (t < 1) scrollAnim = requestAnimationFrame(step);
+      const k = clamp((now - t0) / d, 0, 1);
+      window.scrollTo(0, start + dist * easeIO(k));
+      if (k < 1) scrollAnim = requestAnimationFrame(step);
       else { scrollAnim = null; pendingY = null; }
     };
     scrollAnim = requestAnimationFrame(step);
@@ -72,9 +111,8 @@
   /* ---------------- why we made it: typed on click ---------------- */
   const storyEl = $('#storyText');
   const storyHint = $('#storyHint');
-  const STORY = storyEl.textContent.trim();
-  const ACCENT = STORY.indexOf('So we built');
-  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let STORY = t('story'), ACCENT = STORY.indexOf(t('story.accent'));
   let typed = 0, typing = null;
   function paintStory(n) {
     const shown = STORY.slice(0, n), rest = STORY.slice(n);
@@ -94,6 +132,14 @@
       if (storyDone()) { clearInterval(typing); typing = null; }
     }, 17);
   }
+  langHooks.push(() => {
+    const wasStarted = typed > 0 || typing;
+    if (typing) { clearInterval(typing); typing = null; }
+    STORY = t('story');
+    ACCENT = STORY.indexOf(t('story.accent'));
+    typed = wasStarted ? STORY.length : 0;
+    paintStory(typed);
+  });
   paintStory(0);
 
   /* ---------------- per-frame scroll work ---------------- */
@@ -132,12 +178,10 @@
   const scrPill = $('#scrPill');
   const nameInput = $('#nameInput');
   const finder = $('#finder');
-  const PILL = { friendly: 'Friendly', training: 'In training', space: 'Needs space', noapproach: 'Do not approach' };
   const GLOW = { friendly: 'green', training: 'blue', space: 'yellow', noapproach: 'red' };
   const GLOW_COL = { green: '#5fc35a', blue: '#3d8bff', yellow: '#ffc21a', red: '#ff3b30', flash: '#ffffff', lost: '#ffffff', off: '#4a4540' };
-  const GLOW_NAME = { green: 'Green', blue: 'Blue', yellow: 'Yellow', red: 'Red', flash: 'Flashlight', lost: 'Flashing', off: 'Off' };
   const disp = { msg: 'friendly', lost: false, light: true, flash: false, empty: false, tense: false };
-  let finderTimers = [], idleTimer = null;
+  let finderTimers = [], idleTimer = null, finderState = null;
 
   function dogName() { return (nameInput.value.trim() || 'Milo'); }
   function currentGlow() {
@@ -152,11 +196,11 @@
     moduleEl.dataset.glow = g === 'off' ? GLOW[disp.msg] : g;
     moduleEl.classList.toggle('light-on', g !== 'off');
     screenStage.classList.toggle('flash-on', g === 'flash');
-    scrPill.textContent = disp.lost ? "I'm lost" : disp.tense ? 'Stay back' : PILL[disp.msg];
+    scrPill.textContent = disp.lost ? t('pill.lost') : disp.tense ? t('pill.tense') : t(`pill.${disp.msg}`);
     screen.dataset.msg = disp.tense ? 'noapproach' : disp.msg;
     const hl = $('#hrLight');
     hl.style.setProperty('--hl', GLOW_COL[g]);
-    $('em', hl).textContent = GLOW_NAME[g] + (disp.tense ? ' (auto)' : '');
+    $('em', hl).textContent = t(`glow.${g}`) + (disp.tense ? t('auto') : '');
   }
   function wake() {
     screen.classList.remove('ambient');
@@ -199,17 +243,22 @@
   toggle('#lostToggle', 'lost', on => { screen.classList.toggle('lost', on); setView('home'); });
   toggle('#battToggle', 'empty', on => { finder.classList.remove('show'); setView(on ? 'off' : 'home'); });
 
+  function renderFinder() {
+    if (!finderState) return;
+    const n = dogName();
+    $('#finderTitle').textContent = t('finder.title', { n });
+    $('#finderText').textContent = finderState.empty ? t('finder.empty') : t('finder.text', { n });
+    const call = $('#finderCall');
+    call.textContent = finderState.call === 'idle' ? t('finder.call', { n }) : finderState.call === 'calling' ? t('finder.calling') : t('finder.connected');
+    call.disabled = finderState.call !== 'idle';
+  }
   function finderTap() {
     finderTimers.forEach(clearTimeout); finderTimers = [];
     finder.classList.remove('show');
-    const n = dogName();
     if (!disp.empty) setView('nfc');
     finderTimers.push(setTimeout(() => {
-      $('#finderTitle').textContent = `You found ${n}!`;
-      $('#finderText').textContent = disp.empty ? `The battery is empty, but the tap still works.` : `${n}'s owner can now see where you are.`;
-      const call = $('#finderCall');
-      call.textContent = `Call ${n}'s owner`;
-      call.disabled = false;
+      finderState = { empty: disp.empty, call: 'idle' };
+      renderFinder();
       finder.classList.add('show');
       if (!disp.empty) setView('home');
     }, disp.empty ? 350 : 1100));
@@ -217,19 +266,19 @@
   $('#scrNfc').addEventListener('click', e => { e.stopPropagation(); finderTap(); });
   $('#tapBtn').addEventListener('click', finderTap);
   $('#finderCall').addEventListener('click', () => {
-    const b = $('#finderCall');
-    b.textContent = 'Calling from your phone…';
-    b.disabled = true;
-    finderTimers.push(setTimeout(() => { b.textContent = 'Connected'; }, 2200));
+    if (!finderState) return;
+    finderState.call = 'calling'; renderFinder();
+    finderTimers.push(setTimeout(() => { finderState.call = 'connected'; renderFinder(); }, 2200));
   });
   $('#finderClose').addEventListener('click', () => { finderTimers.forEach(clearTimeout); finder.classList.remove('show'); });
   screen.addEventListener('click', e => { if (screen.dataset.view === 'off' && !e.target.closest('button')) finderTap(); });
   $('#scrInfo').addEventListener('click', e => { e.stopPropagation(); setView('id'); });
   $('#scrBack').addEventListener('click', e => { e.stopPropagation(); setView('home'); });
+  langHooks.push(renderDevice, renderFinder);
 
   /* ---------------- heart rate: automatic red light ---------------- */
   const HR_TENSE = 140;
-  const mood = { bpm: 86, target: 86, motion: 'Resting', hist: [], timer: null, calmTimer: null, label: 'Calm' };
+  const mood = { bpm: 86, target: 86, motion: 'resting', hist: [], timer: null, calmTimer: null, label: 'calm' };
   for (let i = 0; i < 90; i++) mood.hist.push(85 + Math.sin(i / 2.5) * 2 + Math.random() * 2);
   const hrLine = $('#hrLine'), hrCard = $('#hrCard'), hrAlert = $('#hrAlert');
   const yOf = b => (90 - (clamp(b, 50, 190) - 50) / 140 * 90).toFixed(1);
@@ -239,21 +288,25 @@
     $('#bpm').textContent = Math.round(mood.bpm);
     hrCard.style.setProperty('--beat', `${(60 / mood.bpm).toFixed(2)}s`);
   }
+  function renderMoodText() {
+    $('#hrMood').textContent = t(`mood.${mood.label}`);
+    $('#hrMove').textContent = t(`move.${mood.motion}`);
+    hrAlert.textContent = t('hr.alert', { n: dogName() });
+  }
   function hrTick() {
     mood.bpm += (mood.target - mood.bpm) * 0.09 + (Math.random() - 0.5) * 3;
     mood.hist.push(mood.bpm + (Math.random() - 0.5) * 4);
     if (mood.hist.length > 90) mood.hist.shift();
-    let label = 'Calm';
-    if (mood.bpm > HR_TENSE && mood.motion === 'Standing still') label = 'Tense';
-    else if (mood.bpm > 115 && mood.motion === 'Running') label = 'Excited, playing';
-    else if (mood.bpm > 105) label = mood.motion === 'Standing still' ? 'Alert' : 'Settling';
+    let label = 'calm';
+    if (mood.bpm > HR_TENSE && mood.motion === 'still') label = 'tense';
+    else if (mood.bpm > 115 && mood.motion === 'running') label = 'excited';
+    else if (mood.bpm > 105) label = mood.motion === 'still' ? 'alert' : 'settling';
     if (label !== mood.label) {
       mood.label = label;
-      $('#hrMood').textContent = label;
-      const tense = label === 'Tense';
+      const tense = label === 'tense';
       hrCard.dataset.state = tense ? 'tense' : 'calm';
-      hrAlert.textContent = `${dogName()} seems tense. The light bar turned red.`;
       hrAlert.classList.toggle('show', tense);
+      renderMoodText();
       if (tense !== disp.tense) { disp.tense = tense; renderDevice(); }
     }
     drawHr();
@@ -261,10 +314,10 @@
   function startHr() { if (!mood.timer) mood.timer = setInterval(hrTick, 120); }
   function stopHr() { clearInterval(mood.timer); mood.timer = null; }
   function setMood(state) {
-    const T = { calm: [86, 'Resting'], play: [150, 'Running'], tense: [168, 'Standing still'] }[state];
+    const T = { calm: [86, 'resting'], play: [150, 'running'], tense: [168, 'still'] }[state];
     mood.target = T[0];
     mood.motion = T[1];
-    $('#hrMove').textContent = mood.motion;
+    renderMoodText();
     clearTimeout(mood.calmTimer);
     if (state !== 'calm') mood.calmTimer = setTimeout(() => setMood('calm'), 11000);
     startHr();
@@ -273,6 +326,7 @@
   $('#moodPlay').addEventListener('click', () => setMood('play'));
   $('#moodTense').addEventListener('click', () => setMood('tense'));
   $('#moodCalm').addEventListener('click', () => setMood('calm'));
+  langHooks.push(renderMoodText);
   renderDevice();
   drawHr();
 
@@ -290,14 +344,14 @@
   const START = { owner: { x: 150, y: 320 }, dog: { x: 172, y: 302 } };
   const sim = {
     owner: { ...START.owner }, dog: { ...START.dog },
-    r: 30 * PX_PER_M, mode: 'idle', targets: [], speed: 70, inside: true, trail: [], raf: null, last: 0, notifTimer: null
+    r: 30 * PX_PER_M, mode: 'idle', targets: [], speed: 70, inside: true, trail: [], raf: null, last: 0, notifTimer: null,
+    status: 'in', btn: 'walk'
   };
-
-  function dist() { return Math.hypot(sim.dog.x - sim.owner.x, sim.dog.y - sim.owner.y); }
+  const dist = () => Math.hypot(sim.dog.x - sim.owner.x, sim.dog.y - sim.owner.y);
   function compass() {
     const dx = sim.dog.x - sim.owner.x, dy = sim.dog.y - sim.owner.y;
     const deg = (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360;
-    return ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(deg / 45) % 8];
+    return t('dirs')[Math.round(deg / 45) % 8];
   }
   function drawSim() {
     ownerEl.setAttribute('transform', `translate(${sim.owner.x.toFixed(1)} ${sim.owner.y.toFixed(1)})`);
@@ -305,6 +359,11 @@
     [zoneFill, zoneRing].forEach(c => { c.setAttribute('cx', sim.owner.x); c.setAttribute('cy', sim.owner.y); c.setAttribute('r', sim.r); });
     trailEl.setAttribute('points', sim.trail.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '));
     $('#distLabel').textContent = `${Math.round(dist() / PX_PER_M)} m`;
+  }
+  function setStatus(s) {
+    sim.status = s;
+    zoneStatus.textContent = t(`zone.${s}`);
+    zoneStatus.className = `status-pill${s === 'out' ? ' out' : s === 'back' ? ' back' : ''}`;
   }
   function showNotif(title, text, withCue) {
     clearTimeout(sim.notifTimer);
@@ -318,12 +377,13 @@
     sim.notifTimer = setTimeout(() => notif.classList.remove('show'), delay);
   }
   function setWalkBtn(mode) {
-    if (mode === 'cue') {
+    if (mode !== 'busy') sim.btn = mode;
+    if (sim.btn === 'cue') {
       walkBtn.classList.add('cue-mode');
-      walkBtn.innerHTML = 'Send return cue';
+      walkBtn.textContent = t('sim.cue');
     } else {
       walkBtn.classList.remove('cue-mode');
-      walkBtn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-play"/></svg> Play walk';
+      walkBtn.innerHTML = `<svg class="ico" aria-hidden="true"><use href="#i-play"/></svg> ${esc(t('sim.play'))}`;
     }
     walkBtn.disabled = mode === 'busy';
   }
@@ -333,20 +393,18 @@
     sim.inside = inside;
     if (!inside) {
       map.classList.add('alert');
-      zoneStatus.textContent = 'Outside zone';
-      zoneStatus.className = 'status-pill out';
+      setStatus('out');
       const m = Math.max(Math.round(dist() / PX_PER_M), Math.round(sim.r / PX_PER_M) + 1);
-      showNotif(`${dogName()} left your zone`, `${m} m away, heading ${compass()}.`, true);
+      showNotif(t('notif.left', { n: dogName() }), t('notif.away', { m, dir: compass() }), true);
       const ps = $('#phoneScreen'); ps.classList.remove('buzz'); void ps.offsetWidth; ps.classList.add('buzz');
-      if (navigator.vibrate) { try { navigator.vibrate([80, 60, 80]); } catch (_) { /* ignore */ } }
-      if (sim.mode === 'walking' || sim.mode === 'idle') { sim.mode = sim.mode === 'walking' ? 'walking-out' : 'alert'; }
+      if (navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) { try { navigator.vibrate([80, 60, 80]); } catch (_) { /* ignore */ } }
+      if (sim.mode === 'walking' || sim.mode === 'idle') sim.mode = sim.mode === 'walking' ? 'walking-out' : 'alert';
       setWalkBtn('cue');
     } else {
       map.classList.remove('alert');
-      zoneStatus.textContent = sim.mode === 'returning' ? 'Back in zone' : 'Inside zone';
-      zoneStatus.className = `status-pill ${sim.mode === 'returning' ? 'back' : ''}`;
+      setStatus(sim.mode === 'returning' ? 'back' : 'in');
       if (sim.mode === 'returning') {
-        showNotif(`${dogName()} is back in your zone`, 'Good dog. Time for a treat!', false);
+        showNotif(t('notif.back', { n: dogName() }), t('notif.treat'), false);
         hideNotif(3600);
       } else {
         hideNotif(400);
@@ -370,11 +428,11 @@
     sim.last = performance.now();
     const step = now => {
       const dt = Math.min(0.05, (now - sim.last) / 1000); sim.last = now;
-      const t = sim.targets[0];
-      if (t) {
-        const dx = t.x - sim.dog.x, dy = t.y - sim.dog.y, d = Math.hypot(dx, dy);
-        const v = (t.speed || sim.speed) * dt;
-        if (d <= v) { sim.dog.x = t.x; sim.dog.y = t.y; sim.targets.shift(); if (t.pause) t.pauseUntil = now + t.pause; }
+      const tg = sim.targets[0];
+      if (tg) {
+        const dx = tg.x - sim.dog.x, dy = tg.y - sim.dog.y, d = Math.hypot(dx, dy);
+        const v = (tg.speed || sim.speed) * dt;
+        if (d <= v) { sim.dog.x = tg.x; sim.dog.y = tg.y; sim.targets.shift(); }
         else { sim.dog.x += dx / d * v; sim.dog.y += dy / d * v; }
         const lastP = sim.trail[sim.trail.length - 1];
         if (!lastP || Math.hypot(lastP.x - sim.dog.x, lastP.y - sim.dog.y) > 5) { sim.trail.push({ x: sim.dog.x, y: sim.dog.y }); if (sim.trail.length > 160) sim.trail.shift(); }
@@ -395,10 +453,10 @@
     if (sim.mode !== 'idle') return;
     const r = sim.r, o = sim.owner;
     const pt = (fx, fy) => ({ x: clamp(o.x + fx * r, BOUNDS.x0, BOUNDS.x1), y: clamp(o.y + fy * r, BOUNDS.y0, BOUNDS.y1) });
-    const esc = escapePoint();
+    const esc_ = escapePoint();
     sim.targets = [
       { ...pt(0.55, -0.25), speed: 60 }, { ...pt(-0.4, -0.5), speed: 60 }, { ...pt(0.15, -0.72), speed: 55 },
-      { x: esc.x, y: esc.y, speed: 115 }
+      { x: esc_.x, y: esc_.y, speed: 115 }
     ];
     sim.mode = 'walking';
     setWalkBtn('busy');
@@ -410,7 +468,7 @@
     setWalkBtn('busy');
     dogEl.classList.remove('cue'); void dogEl.getBBox(); dogEl.classList.add('cue');
     setTimeout(() => dogEl.classList.remove('cue'), 3400);
-    showNotif('Return cue sent', `${dogName()} felt the gentle vibration. He's on his way back.`, false);
+    showNotif(t('notif.cueSent'), t('notif.cueText', { n: dogName() }), false);
     const home = { x: clamp(sim.owner.x + 22, BOUNDS.x0, BOUNDS.x1), y: clamp(sim.owner.y - 18, BOUNDS.y0, BOUNDS.y1), speed: 130 };
     setTimeout(() => { sim.targets = [home]; startLoop(); }, 900);
   }
@@ -420,7 +478,7 @@
     sim.owner = { ...START.owner }; sim.dog = { ...START.dog };
     sim.targets = []; sim.trail = []; sim.mode = 'idle'; sim.inside = true;
     map.classList.remove('alert');
-    zoneStatus.textContent = 'Inside zone'; zoneStatus.className = 'status-pill';
+    setStatus('in');
     hideNotif();
     setWalkBtn('walk');
     drawSim();
@@ -435,8 +493,6 @@
     $('#radiusLabel').textContent = `${m} m`;
     drawSim(); checkZone();
   });
-
-  // drag the owner
   function svgPoint(evt) {
     const pt = map.createSVGPoint();
     pt.x = evt.clientX; pt.y = evt.clientY;
@@ -468,18 +524,14 @@
     sim.owner.y = clamp(sim.owner.y + k[1], BOUNDS.y0, BOUNDS.y1);
     drawSim(); checkZone();
   });
+  langHooks.push(() => { setStatus(sim.status); setWalkBtn(walkBtn.disabled ? 'busy' : sim.btn); notif.classList.remove('show'); });
   drawSim();
-
 
   /* ---------------- Wellbeing: a typical week, one day at a time ---------------- */
   const DAYS = [
-    { d: 'Monday', s: 'Mon', act: 92, rest: 13.0, dist: 4.4, note: 'A normal, happy day.' },
-    { d: 'Tuesday', s: 'Tue', act: 85, rest: 13.4, dist: 3.9, note: 'Right on his usual routine.' },
-    { d: 'Wednesday', s: 'Wed', act: 95, rest: 12.8, dist: 4.6, note: 'Extra play time in the park.' },
-    { d: 'Thursday', s: 'Thu', act: 80, rest: 13.6, dist: 3.6, note: 'A slightly calmer day.' },
-    { d: 'Friday', s: 'Fri', act: 90, rest: 13.1, dist: 4.2, note: 'Activity goal reached exactly.' },
-    { d: 'Saturday', s: 'Sat', act: 118, rest: 12.4, dist: 6.1, note: 'Most active day of the week: a long hike.' },
-    { d: 'Sunday', s: 'Sun', act: 74, rest: 14.0, dist: 3.1, note: "A quiet rest day after Saturday's hike." }
+    { act: 92, rest: 13.0, dist: 4.4 }, { act: 85, rest: 13.4, dist: 3.9 }, { act: 95, rest: 12.8, dist: 4.6 },
+    { act: 80, rest: 13.6, dist: 3.6 }, { act: 90, rest: 13.1, dist: 4.2 }, { act: 118, rest: 12.4, dist: 6.1 },
+    { act: 74, rest: 14.0, dist: 3.1 }
   ];
   const GOALS = { act: 90, rest: 13, dist: 4 };
   const BAR_MAX = 130;
@@ -493,25 +545,28 @@
     b.type = 'button';
     b.className = 'bar';
     b.style.setProperty('--h', `${(day.act / BAR_MAX * 100).toFixed(1)}%`);
-    b.setAttribute('aria-label', `${day.d}: ${day.act} active minutes`);
     b.addEventListener('click', () => selectDay(i));
     barsEl.appendChild(b);
-    const l = document.createElement('span'); l.textContent = day.s; dayLabels.appendChild(l);
+    dayLabels.appendChild(document.createElement('span'));
     return b;
   });
   const fmtAct = m => `${Math.floor(m / 60)} h ${m % 60} min`;
-  const fmtRest = r => `${Number.isInteger(r) ? r : r.toFixed(1)} h`;
   let dayIdx = 6, healthSeen = false;
   function selectDay(i) {
     dayIdx = (i + DAYS.length) % DAYS.length;
     const d = DAYS[dayIdx];
-    barEls.forEach((b, k) => { b.classList.toggle('is-sel', k === dayIdx); b.setAttribute('aria-pressed', String(k === dayIdx)); });
-    $$('span', dayLabels).forEach((s, k) => s.classList.toggle('is-sel', k === dayIdx));
-    $('#dayTitle').textContent = d.d;
+    const names = t('days'), shorts = t('daysShort'), notes = t('dayNotes');
+    barEls.forEach((b, k) => {
+      b.classList.toggle('is-sel', k === dayIdx);
+      b.setAttribute('aria-pressed', String(k === dayIdx));
+      b.setAttribute('aria-label', t('bar.aria', { d: names[k], m: DAYS[k].act }));
+    });
+    $$('span', dayLabels).forEach((s, k) => { s.textContent = shorts[k]; s.classList.toggle('is-sel', k === dayIdx); });
+    $('#dayTitle').textContent = names[dayIdx];
     $('#vAct').textContent = fmtAct(d.act);
-    $('#vRest').textContent = fmtRest(d.rest);
-    $('#vDist').textContent = `${d.dist} km`;
-    $('#dayNote').textContent = d.note;
+    $('#vRest').textContent = `${dec(d.rest)} h`;
+    $('#vDist').textContent = `${dec(d.dist)} km`;
+    $('#dayNote').textContent = notes[dayIdx];
     if (healthSeen) {
       $('#ring1').style.strokeDashoffset = (ringC.ring1 * (1 - clamp(d.act / GOALS.act, 0, 1))).toFixed(2);
       $('#ring2').style.strokeDashoffset = (ringC.ring2 * (1 - clamp(d.rest / GOALS.rest, 0, 1))).toFixed(2);
@@ -520,10 +575,10 @@
   }
   $('#dayPrev').addEventListener('click', () => selectDay(dayIdx - 1));
   $('#dayNext').addEventListener('click', () => selectDay(dayIdx + 1));
-  selectDay(dayIdx);
   new IntersectionObserver((es, io) => es.forEach(e => {
     if (e.isIntersecting) { healthSeen = true; selectDay(dayIdx); io.disconnect(); }
   }), { threshold: 0.3 }).observe($('.health-app'));
+  langHooks.push(() => selectDay(dayIdx));
 
   /* ---------------- Everyday tiles ---------------- */
   new IntersectionObserver((es, io) => es.forEach(e => {
@@ -531,9 +586,15 @@
   }), { threshold: 0.5 }).observe($('.t-battery'));
 
   /* ---------------- Buy ---------------- */
-  const COLORS = { tan: 'Heritage Tan', espresso: 'Espresso', sage: 'Sage' };
   const form = $('#buyForm');
-  const euro = v => `€${v.toFixed(2)}`;
+  const addBag = $('#addBag');
+  let added = false;
+  function renderBag() {
+    addBag.textContent = added ? t('buy.added') : t('buy.add');
+    const msg = $('#bagMsg');
+    msg.textContent = added ? t('buy.addedMsg') : '';
+    msg.classList.toggle('ok', added);
+  }
   function updateSummary() {
     const fd = new FormData(form);
     const c = fd.get('color'), size = fd.get('size'), plan = fd.get('plan'), dogs = +fd.get('dogs') || 1;
@@ -545,24 +606,14 @@
     $('#sumSaveRow').hidden = saved <= 0;
     $('#sumSave').textContent = euro(saved);
     const planCost = (plan === 'year' ? 59 : 5.99) * dogs;
-    $('#buyCaption').textContent = `iCollar · ${COLORS[c]} · ${size}${dogs > 1 ? ` · ${dogs} collars` : ''}`;
+    $('#buyCaption').textContent = `iCollar · ${t('colors')[c]} · ${size}${dogs > 1 ? t('buy.collars', { n: dogs }) : ''}`;
     $('#sumToday').textContent = euro(today);
-    $('#sumPlanLabel').textContent = `From month 4: iCollar+ ${plan === 'year' ? 'yearly' : 'monthly'}${dogs > 1 ? `, ${dogs} dogs` : ''}`;
-    $('#sumPlan').textContent = `${euro(planCost)}/${plan === 'year' ? 'year' : 'month'}`;
-    const btn = $('#addBag');
-    if (btn.dataset.added) { btn.textContent = 'Add to Bag'; delete btn.dataset.added; $('#bagMsg').textContent = ''; $('#bagMsg').classList.remove('ok'); }
+    $('#sumPlanLabel').textContent = t(plan === 'year' ? 'buy.planYear' : 'buy.planMonth') + (dogs > 1 ? t('buy.dogs', { n: dogs }) : '');
+    $('#sumPlan').textContent = `${euro(planCost)}${t(plan === 'year' ? 'per.year' : 'per.month')}`;
   }
-  form.addEventListener('change', updateSummary);
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const btn = $('#addBag');
-    btn.textContent = 'Added to Bag ✓';
-    btn.dataset.added = '1';
-    const msg = $('#bagMsg');
-    msg.textContent = 'Added. iCollar is a class concept, so no order was placed.';
-    msg.classList.add('ok');
-  });
-  updateSummary();
+  form.addEventListener('change', () => { added = false; updateSummary(); renderBag(); });
+  form.addEventListener('submit', e => { e.preventDefault(); added = true; renderBag(); });
+  langHooks.push(updateSummary, renderBag);
 
   /* ---------------- Film (always muted) ---------------- */
   const film = $('#film');
@@ -603,8 +654,8 @@
     const maxY = document.documentElement.scrollHeight - window.innerHeight;
     const list = [];
     chapters.forEach(sec => {
-      list.push({ y: Math.min(Math.round(sectionY(sec)), maxY), sec: sec.id, title: sec.dataset.title });
-      $$('[data-slide]', sec).forEach(el => list.push({ y: Math.min(Math.round(absTop(el) - navH() - 20), maxY), sec: sec.id, title: sec.dataset.title }));
+      list.push({ y: Math.min(Math.round(sectionY(sec)), maxY), sec: sec.id });
+      $$('[data-slide]', sec).forEach(el => list.push({ y: Math.min(Math.round(absTop(el) - navH() - 20), maxY), sec: sec.id }));
     });
     list.sort((a, b) => a.y - b.y);
     stops = list.filter((s, i) => i === 0 || (s.y - list[i - 1].y > 90) || (s.sec !== list[i - 1].sec && s.y > list[i - 1].y));
@@ -621,7 +672,7 @@
     const i = currentStop(), s = stops[i];
     if (s.sec === 'story' && !storyDone()) { typeStory(); return; }
     if (s.sec === HUB) {
-      if (fromClick) { toast('Pick a question, or press “Next: everyday details”.', 2400); return; }
+      if (fromClick) { toast(t('hint.hub'), 2400); return; }
       goSection(AFTER_HUB); return;
     }
     if (BRANCHES.includes(s.sec)) {
@@ -649,19 +700,21 @@
   }
   function updatePresenterTitle() {
     if (!presenting || !stops.length) return;
-    presTitle.textContent = stops[currentStop()].title;
+    presTitle.textContent = t(`title.${stops[currentStop()].sec}`);
   }
+  function renderPresToggle() { $('.pt-label', presToggle).textContent = presenting ? t('pres.on') : t('pres.off'); }
   function setPresenting(on) {
     presenting = on;
     presenter.classList.toggle('on', on);
     presToggle.setAttribute('aria-pressed', String(on));
-    $('.pt-label', presToggle).textContent = on ? 'Presenting' : 'Present';
+    renderPresToggle();
     if (on) { buildStops(); updatePresenterTitle(); }
     else if (!storyDone() && $('#story').getBoundingClientRect().top < window.innerHeight * 0.6) typeStory();
   }
   presToggle.addEventListener('click', () => setPresenting(!presenting));
   $('#presPrev').addEventListener('click', () => prev());
   $('#presNext').addEventListener('click', () => next(false));
+  langHooks.push(renderPresToggle, () => { buildStops(); updatePresenterTitle(); });
 
   // a plain click on the page moves on; clicks on buttons, links and demos never do
   const INTERACTIVE = 'a, button, input, label, select, textarea, [role="button"], [role="radio"], .phone, .screen-stage, .health-app, .hr-card, .buy-panel, .buy-visual, .presenter, .nav, .film, .toast';
@@ -669,7 +722,7 @@
   document.addEventListener('pointerdown', e => { downAt = { x: e.clientX, y: e.clientY }; }, true);
   document.addEventListener('click', e => {
     if (!presenting || e.button !== 0 || !film.hidden) return;
-    if (e.target.closest(INTERACTIVE)) return;
+    if (!(e.target instanceof Element) || e.target.closest(INTERACTIVE)) return;
     if (downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 6) return;
     if (String(window.getSelection() || '').trim()) return;
     next(true);
@@ -683,6 +736,7 @@
     const k = e.key.toLowerCase();
     if (k === 'p') { setPresenting(!presenting); return; }
     if (k === 'f') { openFilm(); return; }
+    if (k === 'l') { setLang(lang === 'it' ? 'en' : 'it', true); return; }
     if (!presenting) return;
     if (['arrowright', 'arrowdown', 'pagedown', ' '].includes(k)) {
       if (k === ' ' && tgt.closest('button, [role="button"], a')) return;
@@ -697,8 +751,15 @@
   }), { threshold: 0.5 }).observe($('#story'));
 
   /* ---------------- boot ---------------- */
+  let startLang = 'en';
+  try { startLang = localStorage.getItem('icollar-lang') || 'en'; } catch (_) { /* storage may be blocked */ }
+  const urlLang = new URLSearchParams(location.search).get('lang');
+  if (urlLang === 'it' || urlLang === 'en') startLang = urlLang;
+  setLang(startLang, false);
+  setStatus('in');
+  setWalkBtn('walk');
   buildStops();
   update();
   window.addEventListener('load', () => { buildStops(); update(); });
-  setTimeout(() => { if (presenting && window.scrollY < 40) toast('Click anywhere, or press →, to go to the next part.', 3600); }, 900);
+  setTimeout(() => { if (presenting && window.scrollY < 40) toast(t('hint.start'), 3600); }, 900);
 })();
